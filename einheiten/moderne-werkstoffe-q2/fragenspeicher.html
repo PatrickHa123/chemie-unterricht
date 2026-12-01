@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fragenspeicher | Moderne Werkstoffe</title>
+  <link rel="stylesheet" href="werkstoffe.css">
+  <style>
+    .frage-karte { border-left: 5px solid var(--akzent); }
+    .frage-karte h3 { margin-top: .2rem; }
+    .marke { display: inline-block; font-size: .8rem; font-weight: 700; padding: .15rem .6rem; border-radius: 999px; margin-right: .3rem; }
+    .marke.zu { background: #f3f4f6; color: var(--grau); }
+    .marke.offen { background: #eaf6ee; color: var(--richtig); }
+    .marke.thema { background: var(--akzent-hell); color: var(--akzent-dunkel); }
+    .gesperrt { background: repeating-linear-gradient(45deg, #fafbfc, #fafbfc 10px, #f2f4f7 10px, #f2f4f7 20px); border: 1px dashed var(--rand); border-radius: 10px; padding: .6rem .8rem; color: var(--grau); font-size: .95rem; }
+  </style>
+</head>
+<body data-seite="fragenspeicher.html">
+  <header class="kopf">
+    <div class="inhalt">
+      <p class="reihe"><a href="index.html">Moderne Werkstoffe</a> · Fragenspeicher</p>
+      <h1>Unser Fragenspeicher</h1>
+      <p class="leitfrage">Eure Fragen – und wann wir sie beantworten können</p>
+    </div>
+  </header>
+  <nav class="nav" aria-label="Seiten der Reihe"></nav>
+
+  <main>
+    <div class="box lernziele">
+      <h3>So funktioniert der Fragenspeicher</h3>
+      <p>Hier sammeln wir die Fragen, die ihr zu Beginn der Reihe gestellt habt. Zu jeder Frage steht, in welchem Thema ihr das Werkzeug für die Antwort bekommt. Sobald wir das Thema gemeinsam besprochen haben, wird die Antwort hier freigeschaltet.</p>
+      <p class="heft" style="margin-bottom:0">Notiert zu jeder Frage schon jetzt eure <strong>Vermutung</strong>. Vergleicht sie später mit der Antwort: Was hattet ihr richtig, was hat euch überrascht?</p>
+    </div>
+
+    <div class="box frage-karte">
+      <span class="marke thema">Thema 3 · 5 · 6</span><span class="marke zu">🔒 Antwort folgt</span>
+      <h3>Warum braucht es so lange, bis sich Plastik in der Natur zersetzt – und wie kann man diesen Prozess beschleunigen?</h3>
+      <p class="gesperrt">Die Antwort wird freigeschaltet, wenn wir Polyester (Thema 3), Rohstoffe (Thema 5) und Recycling (Thema 6) besprochen haben.</p>
+    </div>
+
+    <div class="box frage-karte">
+      <span class="marke thema">Thema 1</span><span class="marke zu">🔒 Antwort folgt</span>
+      <h3>Warum sind die Ketten dichter, wenn sie weniger verzweigt sind?</h3>
+      <p class="gesperrt">Die Antwort wird freigeschaltet, wenn wir Thema 1 (Struktur und Eigenschaften) besprochen haben.</p>
+    </div>
+
+    <div class="box frage-karte">
+      <span class="marke thema">Thema 1 · 2 · 3</span><span class="marke zu">🔒 Antwort folgt</span>
+      <h3>Haben die verschiedenen Bindungen verschiedene Effekte?</h3>
+      <p class="gesperrt">Die Antwort wird schrittweise freigeschaltet: nach Thema 1 (Bindungen in und zwischen den Ketten), nach Thema 2 und 3 (Bindungen, die bei der Synthese entstehen oder gespalten werden).</p>
+    </div>
+
+    <div class="box">
+      <h3 style="margin-top:0">Neue Frage?</h3>
+      <p style="margin-bottom:0">Euch fällt während der Reihe noch etwas ein? Schreibt die Frage auf und gebt sie eurer Lehrkraft – sie kommt dann in den Fragenspeicher.</p>
+    </div>
+
+    <div class="weiter"></div>
+  </main>
+
+  <footer>Unterrichtsmaterial Chemie Q2 · Patrick Hafner · <a href="../../impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
+  <script src="werkstoffe.js"></script>
+  <script src="grafiken.js"></script>
+</body>
+</html>

@@ -95,11 +95,11 @@ h3 { font-size: 1.1rem; margin: 1.4rem 0 .5rem; }
 .versuch .label { background: var(--akzent); color: #fff; }
 
 .heft {
-  display: flex; gap: .6rem; align-items: flex-start;
+  display: block; position: relative; padding-left: 2.2rem !important;
   background: #f3f4f6; border-radius: 10px; padding: .6rem .8rem; margin: .8rem 0 0;
   font-size: .95rem; color: var(--heft);
 }
-.heft::before { content: "✏️"; }
+.heft::before { content: "✏️"; position: absolute; left: .75rem; top: .6rem; }
 
 .hinweis { font-size: .92rem; color: var(--grau); }
 .sicherheit {

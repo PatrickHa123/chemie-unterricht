@@ -11,7 +11,8 @@
     { datei: "4-funktionspolymere.html", kurz: "4 Funktionspolymere" },
     { datei: "5-rohstoffe.html", kurz: "5 Rohstoffe" },
     { datei: "6-recycling.html", kurz: "6 Recycling" },
-    { datei: "7-produkt-pitch.html", kurz: "7 Produkt-Pitch" }
+    { datei: "7-produkt-pitch.html", kurz: "7 Produkt-Pitch" },
+    { datei: "fragenspeicher.html", kurz: "❓ Fragenspeicher" }
   ];
 
   var SPEICHER = "moderneWerkstoffeQ2_v1";
