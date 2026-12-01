@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Fortschrittsübersicht | Moderne Werkstoffe</title>
+  <link rel="stylesheet" href="werkstoffe.css">
+  <style>
+    .werkzeuge { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+    .werkzeuge input[type=text] { font: inherit; padding: .5rem .7rem; border: 1px solid var(--rand); border-radius: 10px; min-width: 200px; flex: 1; }
+    .werkzeuge button, .aktionen button {
+      font: inherit; font-size: .93rem; padding: .5rem .9rem; border-radius: 10px;
+      border: 1px solid var(--akzent); background: #fff; color: var(--akzent); cursor: pointer;
+    }
+    .werkzeuge button.primaer { background: var(--akzent); color: #fff; }
+    .aktionen { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+    .aktionen button.gefahr { border-color: var(--falsch); color: var(--falsch); }
+
+    .matrix-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table.matrix { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 760px; background: #fff; }
+    table.matrix th, table.matrix td { border: none; border-bottom: 1px solid var(--rand); padding: .4rem; text-align: center; vertical-align: middle; }
+    table.matrix thead th { background: #fff; position: sticky; top: 0; z-index: 2; font-size: .85rem; line-height: 1.25; }
+    table.matrix thead th .nr { display: block; font-size: 1.15rem; color: var(--akzent-dunkel); }
+    table.matrix thead th .zaehler { display: block; font-weight: 400; color: var(--grau); font-size: .78rem; margin-top: .15rem; }
+    table.matrix thead th.bereit { background: #eaf6ee; }
+    table.matrix thead th.bereit .zaehler { color: var(--richtig); font-weight: 700; }
+    table.matrix th.gruppe { text-align: left; min-width: 150px; position: sticky; left: 0; background: #fff; z-index: 1; }
+    table.matrix thead th.gruppe { z-index: 3; }
+    .gname { font-weight: 700; display: block; }
+    .gbalken { height: 6px; background: var(--akzent-hell); border-radius: 999px; margin-top: .3rem; overflow: hidden; }
+    .gbalken span { display: block; height: 100%; background: var(--richtig); border-radius: 999px; transition: width .3s; }
+    .gmeta { font-size: .75rem; color: var(--grau); }
+    .gbtn { font: inherit; font-size: .75rem; border: none; background: none; color: var(--grau); cursor: pointer; padding: .1rem .2rem; text-decoration: underline; }
+
+    button.zelle {
+      width: 48px; height: 44px; border-radius: 12px; border: 2px solid var(--rand); background: #fff;
+      font-size: 1.25rem; cursor: pointer; transition: transform .1s, background .2s;
+    }
+    button.zelle:active { transform: scale(.94); }
+    button.zelle.s1 { background: #fdf1de; border-color: #f3c27a; }
+    button.zelle.s2 { background: #eaf6ee; border-color: #8cc9a2; }
+    button.zelle.s3 { background: #f6e7f7; border-color: #c79bcc; }
+
+    .legende-fs { display: flex; flex-wrap: wrap; gap: .8rem; font-size: .9rem; margin: .6rem 0 0; }
+    .legende-fs span { display: inline-flex; align-items: center; gap: .35rem; }
+    .legende-fs i { font-style: normal; display: inline-flex; width: 30px; height: 26px; border-radius: 8px; border: 2px solid var(--rand); align-items: center; justify-content: center; }
+
+    .bereit-liste { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .bereit-liste span { background: #eaf6ee; color: var(--richtig); border: 1px solid #8cc9a2; border-radius: 999px; padding: .25rem .7rem; font-weight: 700; font-size: .9rem; }
+    .bereit-liste em { color: var(--grau); font-style: normal; }
+
+    .nur-druck { display: none; }
+    @media print {
+      @page { size: A3 landscape; margin: 12mm; }
+      body { background: #fff; font-size: 14pt; }
+      .kopf, .keindruck, footer { display: none !important; }
+      .nur-druck { display: block; }
+      main { max-width: none; padding: 0; }
+      .box { border: none; box-shadow: none; padding: 0; }
+      table.matrix { min-width: 0; }
+      table.matrix th, table.matrix td { border: 1.5px solid #555; padding: 8mm 3mm; }
+      button.zelle { visibility: hidden; }
+      table.matrix thead th.bereit { background: #fff; }
+      .gbalken, .gmeta, .gbtn, .zaehler { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="kopf">
+    <div class="inhalt">
+      <p class="reihe"><a href="lehrkraft.html">← Lehrerversion</a> · Moderne Werkstoffe</p>
+      <h1>Fortschrittsübersicht</h1>
+      <p class="leitfrage">Welche Gruppe ist wo – und wann sind alle bereit für das Plenum?</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="nur-druck">
+      <h1 style="margin:0 0 .3rem">Moderne Werkstoffe – Unser Fortschritt</h1>
+      <p style="margin:0 0 6mm">Hakt ab, wenn eure Gruppe ein Thema fertig hat (alle Basis-Aufgaben im Heft). ★ = auch eine Challenge geschafft.</p>
+    </div>
+
+    <div class="box keindruck">
+      <h3 style="margin-top:0">Plenum bereit</h3>
+      <div class="bereit-liste" id="bereit"></div>
+    </div>
+
+    <div class="box">
+      <div class="werkzeuge keindruck">
+        <input type="text" id="neu" placeholder="Gruppenname, z. B. Die Polymer-Piraten" maxlength="40" aria-label="Neuer Gruppenname">
+        <button type="button" class="primaer" id="hinzu">+ Gruppe</button>
+      </div>
+      <p class="hinweis keindruck">Tippe auf ein Feld, um den Stand weiterzuschalten.</p>
+      <div class="legende-fs keindruck">
+        <span><i>&nbsp;</i> offen</span>
+        <span><i style="background:#fdf1de;border-color:#f3c27a">⏳</i> in Arbeit</span>
+        <span><i style="background:#eaf6ee;border-color:#8cc9a2">✔</i> fertig (Basis)</span>
+        <span><i style="background:#f6e7f7;border-color:#c79bcc">★</i> fertig + Challenge</span>
+      </div>
+      <div class="matrix-wrap" style="margin-top:.8rem">
+        <table class="matrix" id="matrix"></table>
+      </div>
+      <p class="hinweis keindruck" id="leer" style="display:none">Noch keine Gruppen angelegt. Trage oben die Gruppennamen ein.</p>
+    </div>
+
+    <div class="box keindruck">
+      <h3 style="margin-top:0">Sichern, drucken, zurücksetzen</h3>
+      <p class="hinweis">Die Übersicht wird nur auf diesem Gerät im Browser gespeichert und nirgendwohin übertragen. Nimm Gruppennamen statt Schülernamen. Mit „Sicherung speichern“ erhältst du eine Datei, die du auf einem anderen Gerät wieder einlesen kannst.</p>
+      <div class="aktionen">
+        <button type="button" id="drucken">🖨️ Als Plakat drucken (A3)</button>
+        <button type="button" id="export">⬇️ Sicherung speichern</button>
+        <button type="button" id="importBtn">⬆️ Sicherung einlesen</button>
+        <input type="file" id="importDatei" accept=".json,application/json" hidden>
+        <button type="button" id="leeren">Alle Häkchen löschen</button>
+        <button type="button" class="gefahr" id="allesWeg">Alles löschen (auch Gruppen)</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>Unterrichtsmaterial Chemie Q2 · Patrick Hafner · <a href="../../impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
+
+  <script>
+  (function () {
+    "use strict";
+    var THEMEN = [
+      { nr: "0", titel: "Detektive" },
+      { nr: "1", titel: "Struktur & Eigensch." },
+      { nr: "2", titel: "Polymerisation" },
+      { nr: "3", titel: "Polyester" },
+      { nr: "4", titel: "Funktionspolymere" },
+      { nr: "5", titel: "Rohstoffe" },
+      { nr: "6", titel: "Recycling" },
+      { nr: "7", titel: "Produkt-Pitch" }
+    ];
+    var SYMBOL = ["", "⏳", "✔", "★"];
+    var NAME = ["offen", "in Arbeit", "fertig", "fertig mit Challenge"];
+    var KEY = "moderneWerkstoffeQ2_fortschritt_v1";
+    var D = { gruppen: [] };
+    try { D = JSON.parse(localStorage.getItem(KEY)) || D; } catch (e) {}
+    if (!Array.isArray(D.gruppen)) D.gruppen = [];
+    function speichern() { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} }
+
+    var tab = document.getElementById("matrix");
+    function zeichnen() {
+      tab.innerHTML = "";
+      var thead = document.createElement("thead"), tr = document.createElement("tr");
+      var th0 = document.createElement("th"); th0.className = "gruppe"; th0.textContent = "Gruppe"; tr.appendChild(th0);
+      var bereit = [];
+      THEMEN.forEach(function (t, i) {
+        var th = document.createElement("th");
+        var fertig = D.gruppen.filter(function (g) { return (g.s[i] || 0) >= 2; }).length;
+        var alle = D.gruppen.length > 0 && fertig === D.gruppen.length;
+        if (alle) { th.className = "bereit"; bereit.push(t); }
+        th.innerHTML = '<span class="nr"></span><span class="t"></span><span class="zaehler"></span>';
+        th.querySelector(".nr").textContent = t.nr;
+        th.querySelector(".t").textContent = t.titel;
+        th.querySelector(".zaehler").textContent = D.gruppen.length ? (alle ? "💬 Plenum bereit" : fertig + "/" + D.gruppen.length + " fertig") : "";
+        tr.appendChild(th);
+      });
+      thead.appendChild(tr); tab.appendChild(thead);
+      var tbody = document.createElement("tbody");
+      D.gruppen.forEach(function (g, gi) {
+        var r = document.createElement("tr");
+        var th = document.createElement("th"); th.className = "gruppe";
+        var anzahl = THEMEN.filter(function (_, i) { return (g.s[i] || 0) >= 2; }).length;
+        var aktuell = THEMEN.findIndex(function (_, i) { return (g.s[i] || 0) < 2; });
+        th.innerHTML = '<span class="gname"></span><div class="gbalken"><span></span></div><span class="gmeta"></span><br>' +
+          '<button type="button" class="gbtn" data-a="umbenennen">umbenennen</button><button type="button" class="gbtn" data-a="loeschen">entfernen</button>';
+        th.querySelector(".gname").textContent = g.name;
+        th.querySelector(".gbalken span").style.width = (anzahl / THEMEN.length * 100) + "%";
+        th.querySelector(".gmeta").textContent = aktuell === -1 ? "alles geschafft 🎉" : "arbeitet an Thema " + THEMEN[aktuell].nr;
+        th.querySelector('[data-a="umbenennen"]').addEventListener("click", function () {
+          var n = prompt("Neuer Gruppenname:", g.name);
+          if (n && n.trim()) { g.name = n.trim().slice(0, 40); speichern(); zeichnen(); }
+        });
+        th.querySelector('[data-a="loeschen"]').addEventListener("click", function () {
+          if (confirm("Gruppe „" + g.name + "“ entfernen?")) { D.gruppen.splice(gi, 1); speichern(); zeichnen(); }
+        });
+        r.appendChild(th);
+        THEMEN.forEach(function (t, i) {
+          var td = document.createElement("td");
+          var b = document.createElement("button"); b.type = "button";
+          var st = g.s[i] || 0;
+          b.className = "zelle s" + st; b.textContent = SYMBOL[st];
+          b.setAttribute("aria-label", g.name + ", Thema " + t.nr + ": " + NAME[st] + ". Tippen zum Ändern.");
+          b.addEventListener("click", function () { g.s[i] = ((g.s[i] || 0) + 1) % 4; speichern(); zeichnen(); });
+          td.appendChild(b); r.appendChild(td);
+        });
+        tbody.appendChild(r);
+      });
+      tab.appendChild(tbody);
+      document.getElementById("leer").style.display = D.gruppen.length ? "none" : "block";
+      var bl = document.getElementById("bereit"); bl.innerHTML = "";
+      if (!bereit.length) { var em = document.createElement("em"); em.textContent = D.gruppen.length ? "Noch kein Thema ist von allen Gruppen abgeschlossen." : "Lege zuerst die Gruppen an."; bl.appendChild(em); }
+      bereit.forEach(function (t) { var s = document.createElement("span"); s.textContent = "Thema " + t.nr + " · " + t.titel; bl.appendChild(s); });
+    }
+
+    var neu = document.getElementById("neu");
+    function hinzufuegen() {
+      var n = neu.value.trim();
+      if (!n) { neu.focus(); return; }
+      D.gruppen.push({ name: n.slice(0, 40), s: [] }); neu.value = ""; speichern(); zeichnen(); neu.focus();
+    }
+    document.getElementById("hinzu").addEventListener("click", hinzufuegen);
+    neu.addEventListener("keydown", function (e) { if (e.key === "Enter") hinzufuegen(); });
+
+    document.getElementById("drucken").addEventListener("click", function () { window.print(); });
+    document.getElementById("export").addEventListener("click", function () {
+      var blob = new Blob([JSON.stringify(D, null, 2)], { type: "application/json" });
+      var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+      a.download = "fortschritt-moderne-werkstoffe-" + new Date().toISOString().slice(0, 10) + ".json";
+      document.body.appendChild(a); a.click(); a.remove();
+    });
+    var datei = document.getElementById("importDatei");
+    document.getElementById("importBtn").addEventListener("click", function () { datei.click(); });
+    datei.addEventListener("change", function () {
+      var f = datei.files[0]; if (!f) return;
+      var r = new FileReader();
+      r.onload = function () {
+        try {
+          var x = JSON.parse(r.result);
+          if (!x || !Array.isArray(x.gruppen)) throw new Error();
+          x.gruppen = x.gruppen.filter(function (g) { return g && typeof g.name === "string"; }).map(function (g) {
+            return { name: g.name.slice(0, 40), s: Array.isArray(g.s) ? g.s.map(function (v) { v = Number(v) || 0; return v >= 0 && v <= 3 ? v : 0; }) : [] };
+          });
+          if (confirm("Sicherung mit " + x.gruppen.length + " Gruppen einlesen? Der aktuelle Stand wird ersetzt.")) { D = x; speichern(); zeichnen(); }
+        } catch (e) { alert("Die Datei ist keine gültige Sicherung dieser Übersicht."); }
+        datei.value = "";
+      };
+      r.readAsText(f);
+    });
+    document.getElementById("leeren").addEventListener("click", function () {
+      if (confirm("Alle Häkchen löschen? Die Gruppen bleiben erhalten.")) { D.gruppen.forEach(function (g) { g.s = []; }); speichern(); zeichnen(); }
+    });
+    document.getElementById("allesWeg").addEventListener("click", function () {
+      if (confirm("Wirklich alles löschen, auch die Gruppen?")) { D = { gruppen: [] }; speichern(); zeichnen(); }
+    });
+    zeichnen();
+  })();
+  </script>
+  <script src="grafiken.js"></script>
+</body>
+</html>
