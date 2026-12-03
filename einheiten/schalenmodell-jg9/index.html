@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atom-Quest: Das Schalenmodell · Chemie Jg. 9</title>
+<style>
+:root{
+  --bg:#0d1226; --bg2:#151c38; --card:#1c2547; --line:#2c3768;
+  --txt:#eef1ff; --mute:#a9b2d9; --acc:#5ce1e6; --acc2:#ffd166;
+  --ok:#3ddc97; --bad:#ff6b81; --p:#ff6b6b; --n:#9aa5c4; --e:#5ce1e6;
+  --r:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:radial-gradient(1200px 600px at 80% -10%,#24306a 0,transparent 60%),var(--bg);min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:rgba(13,18,38,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:12px;max-width:980px;margin:0 auto;padding:10px 16px}
+.logo{font-weight:800;font-size:1.15rem;letter-spacing:.3px}
+.logo span{color:var(--acc)}
+.score{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:800}
+.score b{color:var(--acc2);font-size:1.2rem;min-width:2ch;text-align:right}
+.score.pop{animation:pop .5s}
+@keyframes pop{40%{transform:scale(1.18)}}
+.iconbtn{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 10px}
+nav{display:flex;gap:6px;overflow-x:auto;max-width:980px;margin:0 auto;padding:0 16px 10px;scrollbar-width:none}
+nav button{flex:0 0 auto;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.9rem;color:var(--mute)}
+nav button.on{background:var(--acc);color:#081022;border-color:var(--acc);font-weight:700}
+nav button.done::after{content:" ✓";color:var(--ok)}
+nav button.on.done::after{color:#0a5c3c}
+main{max-width:980px;margin:0 auto;padding:18px 16px 80px}
+section{display:none}
+section.on{display:block;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+h1{font-size:1.9rem;margin:.2em 0 .3em;line-height:1.2}
+h2{font-size:1.45rem;margin:.2em 0 .4em}
+h3{font-size:1.1rem;margin:.6em 0 .3em}
+.lead{color:var(--mute);margin-top:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+.pill{display:inline-block;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.85rem;color:var(--mute);margin:2px 4px 2px 0}
+.btn{background:var(--acc);color:#081022;border:0;border-radius:12px;padding:12px 18px;font-weight:800;min-height:48px}
+.btn.sec{background:var(--bg2);color:var(--txt);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.task{border-left:4px solid var(--acc2);padding-left:12px}
+.mission{display:flex;gap:10px;align-items:flex-start}
+.mission .num{flex:0 0 34px;height:34px;border-radius:50%;background:var(--acc2);color:#2a1d00;display:grid;place-items:center;font-weight:800}
+table.plan{width:100%;border-collapse:collapse;font-size:.95rem}
+table.plan td{padding:6px 8px;border-bottom:1px solid var(--line)}
+table.plan td:last-child{text-align:right;color:var(--mute);white-space:nowrap}
+/* Quiz */
+.q .qtext{font-weight:700;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{background:var(--bg2);border:2px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;min-height:50px}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.ok{border-color:var(--ok);background:rgba(61,220,151,.15)}
+.opt.bad{border-color:var(--bad);background:rgba(255,107,129,.12);text-decoration:line-through;opacity:.8}
+.opt:disabled{cursor:default}
+.qfoot{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.hintbtn{background:transparent;border:1px dashed var(--acc2);color:var(--acc2);border-radius:10px;padding:6px 10px;font-size:.9rem}
+.hint{color:var(--acc2);font-size:.95rem}
+.fb{margin-top:8px;font-size:.97rem}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
+.fb .ex{color:var(--txt);display:block;margin-top:4px}
+.badge-pts{margin-left:auto;font-size:.85rem;color:var(--mute)}
+/* Atom */
+.atomwrap{display:flex;flex-direction:column;align-items:center}
+svg.atom{width:100%;max-width:360px;height:auto;touch-action:manipulation}
+.elinfo{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;width:100%}
+.elinfo div{background:var(--bg2);border-radius:10px;padding:8px 10px;font-size:.92rem}
+.elinfo b{display:block;font-size:1.2rem}
+.big{font-size:2.6rem;font-weight:800;line-height:1}
+.big small{font-size:1rem;color:var(--mute);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--acc);height:36px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.88rem;color:var(--mute);margin:6px 0}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:4px}
+/* Builder */
+.shellctl{display:grid;gap:8px;margin-top:8px}
+.shellctl .s{display:flex;align-items:center;gap:10px;background:var(--bg2);border-radius:12px;padding:6px 10px}
+.shellctl .s span.name{flex:1}
+.shellctl .s button{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:1.4rem;font-weight:800}
+.shellctl .s output{min-width:2ch;text-align:center;font-weight:800;font-size:1.2rem}
+.target{font-size:1.25rem}
+.progress{display:flex;gap:6px;margin:8px 0}
+.progress i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.progress i.ok{background:var(--ok)} .progress i.cur{background:var(--acc2)}
+/* PSE */
+.pse{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-top:10px}
+.pse .h{font-size:.72rem;color:var(--mute);text-align:center}
+.cell{aspect-ratio:1/1;border-radius:10px;background:var(--bg2);border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;min-width:0}
+.cell b{font-size:1.15rem}
+.cell small{font-size:.65rem;color:var(--mute)}
+.cell.empty{visibility:hidden}
+.cell.ok{border-color:var(--ok);background:rgba(61,220,151,.18)}
+.cell.bad{border-color:var(--bad);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.pse-wrap{display:grid;grid-template-columns:auto 1fr;gap:6px;align-items:stretch}
+.plabels{display:grid;grid-template-rows:auto repeat(4,1fr);gap:5px;margin-top:10px}
+.plabels div{font-size:.72rem;color:var(--mute);display:flex;align-items:center}
+/* Mythbusters */
+.tf{display:flex;gap:10px;margin-top:6px}
+.tf .opt{flex:1;text-align:center;font-weight:800}
+/* Selbsteinschätzung */
+.self{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.self:last-child{border:0}
+.self .faces{display:flex;gap:6px;flex:0 0 auto}
+.self .faces button{width:48px;height:48px;border-radius:12px;background:var(--bg2);border:2px solid var(--line);font-size:1.4rem}
+.self .faces button.on{border-color:var(--acc);background:rgba(92,225,230,.18)}
+.cmp{font-size:1.3rem}
+/* Finale */
+.rank{font-size:2rem;font-weight:800;color:var(--acc2)}
+.badges{display:flex;flex-wrap:wrap;gap:10px}
+.badge{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:center;min-width:110px;opacity:.35}
+.badge.got{opacity:1;border-color:var(--acc2)}
+.badge .e{font-size:1.8rem;display:block}
+.gap{display:inline-block;min-width:90px;border-bottom:2px dashed var(--acc2);text-align:center;color:transparent;transition:color .3s}
+.reveal .gap{color:var(--acc2);font-weight:700}
+/* Overlay */
+.overlay{position:fixed;inset:0;background:rgba(5,8,20,.75);display:none;z-index:50;padding:20px;overflow:auto}
+.overlay.on{display:block}
+.overlay .box{max-width:700px;margin:30px auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+dl.glos dt{font-weight:800;color:var(--acc);margin-top:10px}
+dl.glos dd{margin:2px 0 0}
+.phet{aspect-ratio:16/10;width:100%;background:var(--bg2);border:1px dashed var(--line);border-radius:12px;display:grid;place-items:center;text-align:center;padding:16px}
+.phet iframe{width:100%;height:100%;border:0;border-radius:12px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(120px);background:var(--acc2);color:#2a1d00;font-weight:800;padding:10px 18px;border-radius:999px;transition:transform .3s;z-index:60}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.foot{color:var(--mute);font-size:.82rem;margin-top:30px}
+.foot a,.card a{color:var(--acc)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="logo">⚛️ Atom-<span>Quest</span></div>
+    <button class="iconbtn" id="glosBtn" aria-label="Glossar öffnen">📖 Glossar</button>
+    <div class="score" id="scoreBox" aria-live="polite">⭐ <b id="score">0</b> <span style="color:var(--mute);font-weight:600">Punkte</span></div>
+  </div>
+  <nav id="nav" aria-label="Level-Auswahl"></nav>
+</header>
+
+<main>
+<!-- START -->
+<section id="s-start">
+  <h1>Atom-Quest: Das Schalenmodell</h1>
+  <p class="lead">Chemie · Klasse 9 · Wiederholung · ca. 40 Minuten</p>
+
+  <div class="card">
+    <h3>🎯 Darum geht's heute</h3>
+    <p>Ihr wiederholt, wie ein Atom nach dem <b>Schalenmodell</b> aufgebaut ist. Am Ende könnt ihr …</p>
+    <ul>
+      <li>den Aufbau eines Atoms aus Kern und Hülle <b>beschreiben</b>,</li>
+      <li>die Elektronen eines Atoms auf Schalen <b>verteilen</b>,</li>
+      <li>aus dem Periodensystem Schalenzahl und Außenelektronen <b>ableiten</b>,</li>
+      <li>die Grenzen des Modells <b>beurteilen</b>.</li>
+    </ul>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>🕹️ So funktioniert's</h3>
+      <ul>
+        <li>Arbeitet <b>zu zweit</b> an einem iPad und sprecht über jede Antwort, bevor ihr tippt.</li>
+        <li>Richtig im 1. Versuch = volle Punkte. Im 2. Versuch gibt es noch 1 Punkt.</li>
+        <li>💡 <b>Tipps</b> helfen, kosten aber 1 Punkt.</li>
+        <li>Am Ende notiert ihr eure Punktzahl und den Merkkasten im <b>Heft</b>.</li>
+      </ul>
+      <label for="team"><b>Euer Team-Name:</b></label><br>
+      <input id="team" maxlength="30" placeholder="z. B. Die Neutronen" style="width:100%;margin-top:6px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--txt);font:inherit">
+    </div>
+    <div class="card">
+      <h3>🗺️ Ablauf</h3>
+      <table class="plan">
+        <tr><td>✅ Check-in</td><td>3 min</td></tr>
+        <tr><td>1 · Atom-Labor (Animation)</td><td>8 min</td></tr>
+        <tr><td>2 · Atom-Baukasten</td><td>7 min</td></tr>
+        <tr><td>3 · Mythbusters</td><td>5 min</td></tr>
+        <tr><td>4 · PSE-Detektiv</td><td>7 min</td></tr>
+        <tr><td>5 · Boss-Runde</td><td>5 min</td></tr>
+        <tr><td>🏁 Finale &amp; Heft</td><td>5 min</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card" id="checkin">
+    <h3>✅ Check-in: Wo stehst du gerade? <span class="pill">+3 Punkte fürs Ausfüllen</span></h3>
+    <div id="selfIn"></div>
+    <h3 style="margin-top:16px">🤔 Wie stellst du dir ein Atom vor?</h3>
+    <p class="lead">Es gibt hier kein Richtig oder Falsch – in Level 3 schauen wir noch einmal darauf.</p>
+    <div class="opts" id="vorstellung"></div>
+  </div>
+  <div class="row"><button class="btn" onclick="go('l1')">Los geht's → Level 1</button></div>
+</section>
+
+<!-- LEVEL 1 -->
+<section id="s-l1">
+  <h2>Level 1 · Atom-Labor 🔬</h2>
+  <p class="lead">Wähle mit dem Regler ein Element und beobachte, wie sich das Atom verändert.</p>
+  <div class="grid2">
+    <div class="card atomwrap">
+      <svg class="atom" id="labAtom" viewBox="0 0 300 300" role="img" aria-label="Schalenmodell-Animation"></svg>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--p)"></i>Proton (+)</span>
+        <span><i class="dot" style="background:var(--n)"></i>Neutron (0)</span>
+        <span><i class="dot" style="background:var(--e)"></i>Elektron (−)</span>
+        <span><i class="dot" style="background:var(--acc2)"></i>Außenelektron</span>
+      </div>
+      <button class="btn sec" id="pauseBtn" style="margin-top:6px">⏸ Animation anhalten</button>
+    </div>
+    <div class="card">
+      <div class="big" id="labSym">H <small>Wasserstoff</small></div>
+      <label for="zSlider" class="lead" style="display:block;margin-top:8px">Ordnungszahl: <b id="zOut">1</b></label>
+      <input type="range" id="zSlider" min="1" max="20" value="1" aria-label="Ordnungszahl wählen">
+      <div class="elinfo" id="labInfo"></div>
+      <p class="lead" style="font-size:.85rem;margin-top:10px">⚠️ Nicht maßstabsgetreu: Wäre das Atom so groß wie ein Fußballstadion, wäre der Kern nur so groß wie eine Erbse.</p>
+    </div>
+  </div>
+  <div class="card task">
+    <b>Forschungsauftrag:</b> Probiere mehrere Elemente aus und beantworte dann die Fragen. Tipp: Viele Antworten findest du direkt mit der Animation!
+  </div>
+  <div id="q-l1"></div>
+  <div class="row"><button class="btn" onclick="go('l2')">Weiter → Level 2</button></div>
+</section>
+
+<!-- LEVEL 2 -->
+<section id="s-l2">
+  <h2>Level 2 · Atom-Baukasten 🧩</h2>
+  <p class="lead">Baue die Elektronenhülle selbst! Verteile die Elektronen mit + und − auf die Schalen.</p>
+  <div class="card" style="font-size:.95rem">
+    <b>Bau-Regeln:</b> Anzahl Elektronen = Ordnungszahl · Schalen von innen nach außen füllen · K-Schale max. 2, L-Schale max. 8, M-Schale (bis Calcium) max. 8 Elektronen.
+  </div>
+  <div class="progress" id="bProg"></div>
+  <div class="grid2">
+    <div class="card atomwrap">
+      <svg class="atom" id="buildAtom" viewBox="0 0 300 300" role="img" aria-label="Dein gebautes Atom"></svg>
+    </div>
+    <div class="card">
+      <div class="target" id="bTarget"></div>
+      <div class="shellctl" id="bCtl"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn" id="bCheck">Prüfen ✔</button>
+        <button class="hintbtn" id="bHint">💡 Tipp (−1)</button>
+      </div>
+      <div class="fb" id="bFb" aria-live="polite"></div>
+      <div class="hint" id="bHintTxt"></div>
+      <button class="btn sec" id="bNext" style="margin-top:10px;display:none">Nächstes Atom →</button>
+    </div>
+  </div>
+  <div class="row"><button class="btn" onclick="go('l3')">Weiter → Level 3</button></div>
+</section>
+
+<!-- LEVEL 3 -->
+<section id="s-l3">
+  <h2>Level 3 · Mythbusters 🕵️</h2>
+  <p class="lead">Stimmt das – oder ist es ein Mythos? Diskutiert kurz und entscheidet dann.</p>
+  <div class="card task" id="vorstellungBack"></div>
+  <div id="q-l3"></div>
+  <div class="row"><button class="btn" onclick="go('l4')">Weiter → Level 4</button></div>
+</section>
+
+<!-- LEVEL 4 -->
+<section id="s-l4">
+  <h2>Level 4 · PSE-Detektiv 🔎</h2>
+  <p class="lead">Das Periodensystem (PSE) verrät dir den Atombau. Erst zwei Regeln, dann die Rätsel.</p>
+  <div id="q-l4"></div>
+  <div class="card">
+    <h3>Rätsel: Welches Element bin ich? Tippe es im PSE an!</h3>
+    <div class="progress" id="rProg"></div>
+    <p class="target" id="riddle" aria-live="polite"></p>
+    <div class="pse-wrap">
+      <div class="plabels"><div>&nbsp;</div><div>1</div><div>2</div><div>3</div><div>4</div></div>
+      <div class="pse" id="pse"></div>
+    </div>
+    <p class="lead" style="font-size:.8rem;margin-top:6px">Spalten = Hauptgruppen I–VIII · Zeilen = Perioden 1–4 (Ausschnitt, nur Hauptgruppen)</p>
+    <div class="row"><button class="hintbtn" id="rHint">💡 Tipp (−1)</button></div>
+    <div class="hint" id="rHintTxt"></div>
+    <div class="fb" id="rFb" aria-live="polite"></div>
+  </div>
+  <div class="row"><button class="btn" onclick="go('l5')">Weiter → Boss-Runde</button></div>
+</section>
+
+<!-- LEVEL 5 -->
+<section id="s-l5">
+  <h2>Level 5 · Boss-Runde 👾</h2>
+  <p class="lead">Jetzt wird's ernst: <b>nur ein Versuch</b> pro Frage, keine Tipps. Dafür gibt's eine <b>Combo</b>: Ab 3 richtigen Antworten in Folge bekommt ihr pro Frage +1 Bonus!</p>
+  <div class="card row"><span>🔥 Combo: <b id="streak">0</b></span></div>
+  <div id="q-l5"></div>
+  <div class="card">
+    <h3>🎁 Bonus (ohne Punkte, falls ihr Zeit habt): PhET „Baue ein Atom“</h3>
+    <div class="phet" id="phet">
+      <div>
+        <p>Interaktive Simulation der University of Colorado Boulder.<br>Beim Laden werden Daten an phet.colorado.edu übertragen.</p>
+        <button class="btn" id="phetBtn">Simulation laden</button>
+        <p style="font-size:.85rem"><a href="https://phet.colorado.edu/de/simulations/build-an-atom" target="_blank" rel="noopener">oder auf der PhET-Seite öffnen ↗</a></p>
+      </div>
+    </div>
+    <p class="lead" style="font-size:.9rem">Auftrag: Baut ein Kohlenstoff-Atom. Vergleicht: Was zeigt PhET anders als unsere Animation?</p>
+  </div>
+  <div class="row"><button class="btn" onclick="go('fin')">Zum Finale 🏁</button></div>
+</section>
+
+<!-- FINALE -->
+<section id="s-fin">
+  <h2>Finale 🏁</h2>
+  <div class="card" style="text-align:center">
+    <div id="finTeam" class="lead"></div>
+    <div class="big" id="finScore">0</div>
+    <div class="lead" id="finMax"></div>
+    <div class="rank" id="finRank"></div>
+  </div>
+  <div class="card">
+    <h3>🏅 Eure Abzeichen</h3>
+    <div class="badges" id="badges"></div>
+  </div>
+  <div class="card" id="checkout">
+    <h3>✅ Check-out: Wo stehst du jetzt? <span class="pill">+3 Punkte fürs Ausfüllen</span></h3>
+    <div id="selfOut"></div>
+    <div id="cmp" style="margin-top:10px"></div>
+  </div>
+  <div class="card" id="merk">
+    <h3>📓 Ins Heft: Merkkasten „Das Schalenmodell“</h3>
+    <p class="lead">Schreibe die Überschrift, das Datum und eure Punktzahl ins Heft. Übertrage dann den Merkkasten und fülle die Lücken selbst aus. Erst danach zum Vergleich aufdecken!</p>
+    <ol id="merkList">
+      <li>Ein Atom besteht aus dem positiv geladenen <span class="gap">Atomkern</span> und der negativ geladenen <span class="gap">Atomhülle</span>.</li>
+      <li>Im Kern befinden sich <span class="gap">Protonen</span> (+) und <span class="gap">Neutronen</span> (neutral), in der Hülle die <span class="gap">Elektronen</span> (−).</li>
+      <li>Die Anzahl der Protonen entspricht der <span class="gap">Ordnungszahl</span>. Im Atom ist die Anzahl der Elektronen <span class="gap">gleich</span> der Anzahl der Protonen.</li>
+      <li>Die Elektronen befinden sich auf Schalen (Energiestufen). Die K-Schale fasst höchstens <span class="gap">2</span>, die L-Schale höchstens <span class="gap">8</span> Elektronen.</li>
+      <li>Die Elektronen der äußersten Schale heißen <span class="gap">Außenelektronen</span> (Valenzelektronen).</li>
+      <li>Im PSE gilt: Periodennummer = Anzahl der <span class="gap">Schalen</span>; Hauptgruppennummer = Anzahl der <span class="gap">Außenelektronen</span>.</li>
+      <li>Grenze des Modells: Es zeigt nicht, wie sich Elektronen <span class="gap">wirklich</span> bewegen – Schalen sind keine festen Bahnen.</li>
+    </ol>
+    <button class="btn sec" id="merkBtn">Lösung aufdecken 👀</button>
+  </div>
+  <div class="card">
+    <h3>💭 Reflexion (ins Heft, 1–2 Sätze)</h3>
+    <p>Was war heute für dich am schwierigsten – und was hat dir geholfen, es zu verstehen?</p>
+    <p class="lead" style="font-size:.92rem">Satzanfänge: „Am schwierigsten fand ich …, weil …“ · „Geholfen hat mir …“ · „Ich muss noch üben, …“</p>
+  </div>
+  <div class="row">
+    <button class="btn sec" id="resetBtn">↺ Alles zurücksetzen</button>
+  </div>
+</section>
+
+<p class="foot">Atom-Quest · Vertretungsmaterial Chemie Sek I, Jg. 9 · Kaiserin-Augusta-Schule Köln · Animation selbst erstellt (vereinfachtes Modell, nicht maßstabsgetreu). Bonus-Simulation: PhET Interactive Simulations, University of Colorado Boulder, CC BY 4.0. · <a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></p>
+</main>
+
+<div class="overlay" id="glos" role="dialog" aria-modal="true" aria-label="Glossar">
+  <div class="box">
+    <div class="row"><h2 style="margin:0">📖 Glossar</h2><button class="iconbtn" style="margin-left:auto" id="glosClose">✕ Schließen</button></div>
+    <dl class="glos">
+      <dt>Atom</dt><dd>Kleinstes Teilchen eines Elements. Besteht aus Atomkern und Atomhülle.</dd>
+      <dt>Atomkern</dt><dd>Winziges Zentrum des Atoms; enthält Protonen und Neutronen und fast die gesamte Masse.</dd>
+      <dt>Atomhülle</dt><dd>Bereich um den Kern, in dem sich die Elektronen aufhalten.</dd>
+      <dt>Proton (p⁺)</dt><dd>Positiv geladenes Teilchen im Kern.</dd>
+      <dt>Neutron (n)</dt><dd>Ungeladenes (neutrales) Teilchen im Kern.</dd>
+      <dt>Elektron (e⁻)</dt><dd>Negativ geladenes, sehr leichtes Teilchen in der Hülle.</dd>
+      <dt>Ordnungszahl</dt><dd>Anzahl der Protonen im Kern. Sie bestimmt, um welches Element es sich handelt.</dd>
+      <dt>Schale (Energiestufe)</dt><dd>Modellvorstellung: Elektronen haben je nach Schale unterschiedlich viel Energie. Von innen nach außen: K, L, M, N.</dd>
+      <dt>Außenelektronen / Valenzelektronen</dt><dd>Elektronen auf der äußersten besetzten Schale. Sie bestimmen, wie ein Element reagiert.</dd>
+      <dt>Periode</dt><dd>Zeile im PSE. Nummer = Anzahl der besetzten Schalen.</dd>
+      <dt>Hauptgruppe</dt><dd>Spalte im PSE. Nummer = Anzahl der Außenelektronen (Ausnahme: Helium hat 2).</dd>
+      <dt>Edelgaskonfiguration</dt><dd>Voll besetzte Außenschale (meist 8 Elektronen, bei Helium 2) – ein besonders stabiler Zustand.</dd>
+      <dt>Modell</dt><dd>Vereinfachte Darstellung der Wirklichkeit. Es erklärt manches gut, hat aber Grenzen.</dd>
+    </dl>
+    <h3>Formulierungshilfen</h3>
+    <p>„Das Atom besteht aus …“ · „Im Kern befinden sich …“ · „Auf der ersten Schale befinden sich … Elektronen.“ · „Da … in der … Hauptgruppe steht, hat es … Außenelektronen.“</p>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== Daten ===== */
+const EL=[null,
+ ["H","Wasserstoff",1],["He","Helium",4],["Li","Lithium",7],["Be","Beryllium",9],["B","Bor",11],
+ ["C","Kohlenstoff",12],["N","Stickstoff",14],["O","Sauerstoff",16],["F","Fluor",19],["Ne","Neon",20],
+ ["Na","Natrium",23],["Mg","Magnesium",24],["Al","Aluminium",27],["Si","Silicium",28],["P","Phosphor",31],
+ ["S","Schwefel",32],["Cl","Chlor",35],["Ar","Argon",40],["K","Kalium",39],["Ca","Calcium",40]];
+const SHELLS=["K","L","M","N"];
+function conf(Z){const caps=[2,8,8,8],r=[];let rest=Z;for(const c of caps){if(rest<=0)break;const n=Math.min(c,rest);r.push(n);rest-=n;}return r;}
+function pos(Z){ // [Hauptgruppe, Periode]
+  if(Z===1)return[1,1]; if(Z===2)return[8,1];
+  if(Z<=10)return[Z-2,2]; if(Z<=18)return[Z-10,3]; return[Z-18,4];}
+const ROMAN=["","I","II","III","IV","V","VI","VII","VIII"];
+
+/* ===== Fragen (Option 0 ist jeweils richtig; Anzeige wird gemischt) ===== */
+const Q={
+l1:[
+ {id:"l1a",t:"Wo befinden sich die Protonen und Neutronen?",o:["Im Atomkern","In der Atomhülle","Auf der äußersten Schale","Zwischen den Schalen"],h:"Schau dir die Mitte der Animation an.",x:"Protonen und Neutronen bilden zusammen den Atomkern."},
+ {id:"l1b",t:"Welche Ladung haben Elektronen?",o:["negativ","positiv","keine Ladung","mal positiv, mal negativ"],h:"Schau in die Legende unter der Animation.",x:"Elektronen sind negativ geladen (e⁻), Protonen positiv, Neutronen neutral."},
+ {id:"l1c",t:"Ein Atom ist nach außen elektrisch neutral, weil …",o:["… die Anzahl der Protonen und Elektronen gleich ist.","… die Anzahl der Protonen und Neutronen gleich ist.","… die Neutronen alle Ladungen ausgleichen.","… Elektronen keine Ladung haben."],h:"Vergleiche in der Info-Box die Zahl der Protonen und Elektronen.",x:"Gleich viele positive (Protonen) und negative Ladungen (Elektronen) heben sich auf."},
+ {id:"l1d",t:"Stelle Natrium (Na, Ordnungszahl 11) ein. Wie viele Elektronen befinden sich auf der äußersten Schale?",o:["1","2","8","11"],h:"Zähle die gelben Elektronen.",x:"Natrium: 2 · 8 · 1 – also 1 Außenelektron."},
+ {id:"l1e",t:"Wie viele Elektronen passen höchstens auf die innerste Schale (K-Schale)?",o:["2","8","18","1"],h:"Stelle Helium und Lithium nacheinander ein. Was passiert beim 3. Elektron?",x:"Die K-Schale fasst maximal 2 Elektronen – das 3. Elektron muss auf die L-Schale."},
+ {id:"l1f",t:"Stelle Neon (10) und Argon (18) ein. Was haben beide gemeinsam?",o:["Ihre Außenschale ist mit 8 Elektronen voll besetzt.","Sie haben gleich viele Schalen.","Sie haben gleich viele Protonen.","Sie haben keine Neutronen."],h:"Achte auf die äußerste Schale.",x:"Beide sind Edelgase mit voll besetzter Außenschale (8 Außenelektronen)."}
+],
+l3:[
+ {id:"m1",tf:true,t:"Elektronen kreisen in Wirklichkeit wie Planeten auf festen Bahnen um den Kern.",a:false,x:"Mythos! Das ist nur eine Modellvorstellung. Man kann nicht sagen, wo genau ein Elektron ist und wie es sich bewegt. Die Schalen stehen für Energiestufen."},
+ {id:"m2",tf:true,t:"Ein Atom besteht größtenteils aus leerem Raum.",a:true,x:"Stimmt! Der Kern ist etwa 10 000- bis 100 000-mal kleiner als das ganze Atom (Rutherfords Streuversuch)."},
+ {id:"m3",tf:true,t:"Fast die gesamte Masse eines Atoms steckt im Kern.",a:true,x:"Stimmt! Protonen und Neutronen sind rund 1800-mal schwerer als ein Elektron."},
+ {id:"m4",tf:true,t:"Neutronen sind negativ geladen.",a:false,x:"Mythos! Neutronen sind neutral – daher der Name. Negativ geladen sind die Elektronen."},
+ {id:"m5",tf:true,t:"Elektronen auf weiter außen liegenden Schalen besitzen mehr Energie.",a:true,x:"Stimmt! Je weiter außen die Schale, desto höher die Energiestufe."},
+ {id:"m6",tf:true,t:"Alle Atome eines Elements haben gleich viele Protonen.",a:true,x:"Stimmt! Die Protonenzahl (= Ordnungszahl) legt das Element fest. Die Neutronenzahl kann dagegen variieren (Isotope)."},
+ {id:"m7",tf:true,t:"Ein einzelnes Kupferatom ist kupferrot gefärbt.",a:false,x:"Mythos! Farbe ist eine Eigenschaft des Stoffes (vieler Teilchen), nicht eines einzelnen Atoms."},
+ {id:"m8",tf:true,t:"Ein KI-Chatbot schreibt: „Auf die zweite Schale (L-Schale) passen 18 Elektronen.“ Das stimmt.",a:false,x:"Mythos! Die L-Schale fasst höchstens 8 Elektronen. KI-Antworten klingen oft überzeugend, können aber falsch sein – prüfe sie mit Schulbuch oder PSE!"}
+],
+l4:[
+ {id:"l4a",t:"Regel 1: Die Nummer der Periode (Zeile im PSE) verrät …",o:["… die Anzahl der besetzten Schalen.","… die Anzahl der Außenelektronen.","… die Anzahl der Neutronen.","… die Masse des Atoms."],h:"Vergleiche Li (Periode 2) und Na (Periode 3) im Atom-Labor.",x:"Periode 2 → 2 Schalen, Periode 3 → 3 Schalen usw."},
+ {id:"l4b",t:"Regel 2: Die Nummer der Hauptgruppe (Spalte im PSE) verrät …",o:["… die Anzahl der Außenelektronen.","… die Anzahl der Schalen.","… die Anzahl aller Elektronen.","… die Anzahl der Protonen."],h:"Lithium und Natrium stehen beide in der I. Hauptgruppe. Was haben sie gemeinsam?",x:"Hauptgruppe I → 1 Außenelektron, Hauptgruppe VII → 7 Außenelektronen (Ausnahme Helium: 2)."}
+],
+l5:[
+ {id:"b1",t:"Lithium hat die Ordnungszahl 3. Wie sind seine Elektronen verteilt?",o:["2 · 1","3","1 · 2","2 · 8 · 1"],x:"2 Elektronen auf der K-Schale, das dritte auf der L-Schale."},
+ {id:"b2",t:"Welches Element hat die Elektronenverteilung 2 · 8 · 3?",o:["Aluminium (Al)","Bor (B)","Magnesium (Mg)","Phosphor (P)"],x:"2 + 8 + 3 = 13 Elektronen → Ordnungszahl 13 → Aluminium."},
+ {id:"b3",t:"Was versteht man unter Valenzelektronen?",o:["Die Elektronen auf der äußersten Schale","Alle Elektronen eines Atoms","Die Elektronen auf der K-Schale","Elektronen, die sich im Kern befinden"],x:"Valenzelektronen = Außenelektronen."},
+ {id:"b4",t:"Ein Atom hat 17 Protonen und 18 Neutronen. Wie viele Elektronen hat es?",o:["17","18","35","1"],x:"Im Atom gilt: Elektronenzahl = Protonenzahl = 17 (Chlor). Neutronen zählen nicht mit."},
+ {id:"b5",t:"Warum reagieren Edelgase kaum mit anderen Stoffen?",o:["Ihre Außenschale ist voll besetzt – ein stabiler Zustand.","Sie haben keine Elektronen.","Sie sind zu schwer.","Ihr Kern ist ungeladen."],x:"Voll besetzte Außenschale = Edelgaskonfiguration = besonders stabil."},
+ {id:"b6",t:"Fluor (F) und Chlor (Cl) haben ähnliche chemische Eigenschaften, weil …",o:["… beide 7 Außenelektronen haben.","… beide gleich viele Schalen haben.","… beide Gase sind.","… beide gleich viele Neutronen haben."],x:"Gleiche Hauptgruppe (VII) → gleich viele Außenelektronen → ähnliches Reaktionsverhalten."},
+ {id:"b7",t:"Welche Aussage beschreibt eine Grenze des Schalenmodells?",o:["Es erklärt nicht, wie sich Elektronen tatsächlich bewegen.","Es zeigt nicht, wie viele Schalen ein Atom hat.","Es zeigt keine Außenelektronen.","Es kann den Atomkern nicht darstellen."],x:"Schalen sind Energiestufen, keine echten Bahnen. Wo genau ein Elektron ist, beschreibt erst das Orbitalmodell (Oberstufe)."},
+ {id:"b8",t:"Calcium hat die Ordnungszahl 20. In welcher Periode und Hauptgruppe steht es?",o:["4. Periode, II. Hauptgruppe","2. Periode, IV. Hauptgruppe","3. Periode, II. Hauptgruppe","4. Periode, VIII. Hauptgruppe"],x:"Calcium: 2 · 8 · 8 · 2 → 4 Schalen (4. Periode), 2 Außenelektronen (II. Hauptgruppe)."}
+]};
+const BUILD=[6,8,11,17,20];
+const RIDDLES=[
+ {z:7,t:"Ich habe 2 Schalen und 5 Außenelektronen.",h:"2 Schalen → 2. Periode. 5 Außenelektronen → V. Hauptgruppe."},
+ {z:18,t:"Ich habe 3 Schalen und meine Außenschale ist voll besetzt.",h:"Volle Außenschale → Edelgas, VIII. Hauptgruppe. 3 Schalen → 3. Periode."},
+ {z:19,t:"Ich habe 4 Schalen und nur 1 Außenelektron.",h:"4. Periode, I. Hauptgruppe."},
+ {z:12,t:"Ich stehe in der II. Hauptgruppe und der 3. Periode.",h:"Zeile 3, Spalte II."},
+ {z:16,t:"Meine Elektronenverteilung lautet 2 · 8 · 6.",h:"Zähle zusammen: 2 + 8 + 6 = ? Das ist die Ordnungszahl."},
+ {z:1,t:"Ich habe nur eine einzige Schale – und darauf nur 1 Elektron.",h:"1. Periode, I. Hauptgruppe – ganz oben links."}
+];
+const PTS={l1:2,l3:2,l4:2,l5:2,build:3,riddle:3,self:3};
+const MAX=Q.l1.length*2+Q.l3.length*2+Q.l4.length*2+Q.l5.length*2+(Q.l5.length-2)+BUILD.length*3+RIDDLES.length*3+6;
+
+/* ===== Zustand ===== */
+const KEY="atomquest-schalenmodell-v1";
+let S={score:0,a:{},streak:0,selfIn:{},selfOut:{},vorst:null,team:"",bi:0,bw:0,bh:0,cfg:[0,0,0,0],ri:0,rw:0,rh:0,merk:false};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(S,s);}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const $=id=>document.getElementById(id);
+function addScore(n,msg){
+  if(n>0){S.score+=n;toast(msg||("+"+n+" Punkte"));const b=$("scoreBox");b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");}
+  $("score").textContent=S.score;save();updNav();}
+let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),1400);}
+
+/* ===== Navigation ===== */
+const SECS=[["start","Start"],["l1","1 Atom-Labor"],["l2","2 Baukasten"],["l3","3 Mythbusters"],["l4","4 PSE-Detektiv"],["l5","5 Boss"],["fin","🏁 Finale"]];
+let cur="start";
+function levelDone(k){
+  if(k==="start")return Object.keys(S.selfIn).length===3;
+  if(k==="l2")return S.bi>=BUILD.length;
+  if(k==="l4")return S.ri>=RIDDLES.length && Q.l4.every(q=>S.a[q.id]&&S.a[q.id].done);
+  if(Q[k])return Q[k].every(q=>S.a[q.id]&&S.a[q.id].done);
+  if(k==="fin")return Object.keys(S.selfOut).length===3;
+  return false;}
+function updNav(){document.querySelectorAll("#nav button").forEach(b=>{b.classList.toggle("on",b.dataset.k===cur);b.classList.toggle("done",levelDone(b.dataset.k));});}
+function go(k){cur=k;document.querySelectorAll("main section").forEach(s=>s.classList.toggle("on",s.id==="s-"+k));updNav();window.scrollTo({top:0,behavior:"smooth"});if(k==="fin")renderFin();}
+$("nav").innerHTML=SECS.map(([k,n])=>`<button data-k="${k}">${n}</button>`).join("");
+$("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(b.dataset.k);});
+
+/* ===== Mischen (stabil je Frage) ===== */
+function seeded(str){let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return((h>>>0)%1000)/1000;};}
+function order(q){const r=seeded(q.id),idx=q.o.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]];}return idx;}
+
+/* ===== Quiz-Rendering ===== */
+function renderQs(level,boss){
+  const box=$("q-"+level);box.innerHTML="";
+  Q[level].forEach((q,n)=>{
+    const st=S.a[q.id]||(S.a[q.id]={done:false,wrong:[],hint:false,pts:0});
+    const d=document.createElement("div");d.className="card q";
+    const choices=q.tf?[{i:"T",txt:"✅ Stimmt"},{i:"F",txt:"❌ Mythos"}]:order(q).map(i=>({i,txt:q.o[i]}));
+    d.innerHTML=`<p class="qtext">${n+1}. ${q.t}</p><div class="${q.tf?"tf":"opts"}">${choices.map(c=>`<button class="opt" data-i="${c.i}">${c.txt}</button>`).join("")}</div>
+      <div class="qfoot">${(!boss&&q.h)?`<button class="hintbtn">💡 Tipp (−1)</button><span class="hint"></span>`:""}<span class="badge-pts"></span></div><div class="fb" aria-live="polite"></div>`;
+    box.appendChild(d);
+    const isOk=i=>q.tf?((i==="T")===q.a):(+i===0);
+    const paint=()=>{
+      d.querySelectorAll(".opt").forEach(b=>{const i=b.dataset.i;
+        b.classList.toggle("bad",st.wrong.includes(i));
+        b.classList.toggle("ok",st.done&&isOk(i));
+        b.disabled=st.done||st.wrong.includes(i);});
+      const hb=d.querySelector(".hintbtn"),hs=d.querySelector(".hint");
+      if(hb){hb.style.display=(st.hint||st.done)?"none":"";if(st.hint)hs.textContent="💡 "+q.h;}
+      const fb=d.querySelector(".fb");
+      if(st.done){const ok=st.pts>0;fb.className="fb "+(ok?"ok":"bad");
+        fb.innerHTML=(ok?`✔ Richtig! +${st.pts}`:(st.got?"✔ Richtig – aber keine Punkte mehr.":"✘ Leider falsch."))+`<span class="ex">${q.x}</span>`;}
+      else if(st.wrong.length){fb.className="fb bad";fb.textContent="Noch nicht ganz. Ein zweiter Versuch bringt noch 1 Punkt.";}
+      d.querySelector(".badge-pts").textContent=st.done?"":(boss?`${PTS[level]} P. · 1 Versuch`:`${PTS[level]} P.`);
+    };
+    d.addEventListener("click",e=>{
+      const hb=e.target.closest(".hintbtn");
+      if(hb){st.hint=true;save();paint();return;}
+      const b=e.target.closest(".opt");if(!b||st.done)return;const i=b.dataset.i;
+      if(isOk(i)){
+        let p=st.wrong.length?1:PTS[level];if(st.hint)p-=1;p=Math.max(0,p);
+        if(boss){S.streak++;if(S.streak>=3)p+=1;S.maxStreak=Math.max(S.maxStreak||0,S.streak);$("streak").textContent=S.streak;}
+        st.done=true;st.got=true;st.pts=p;addScore(p,p?`+${p} Punkte${boss&&S.streak>=3?" 🔥 Combo!":""}`:"");
+      }else{
+        st.wrong.push(i);
+        if(boss||q.tf||st.wrong.length>=2){st.done=true;st.pts=0;if(boss){S.streak=0;$("streak").textContent=0;}}
+        save();updNav();
+      }
+      paint();
+    });
+    paint();
+  });
+}
+
+/* ===== Atom zeichnen ===== */
+const NS="http://www.w3.org/2000/svg";
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function drawAtom(svg,Z,cfg,opts={}){
+  svg.innerHTML="";const C=150,R=[48,76,104,132];
+  const nShell=Math.max(cfg.length, opts.showAll?4:0);
+  const lastIdx=(()=>{let k=-1;cfg.forEach((n,i)=>{if(n>0)k=i;});return k;})();
+  for(let s=0;s<nShell;s++){
+    el("circle",{cx:C,cy:C,r:R[s],fill:"none",stroke:"#3a4785","stroke-width":1.5,"stroke-dasharray":opts.showAll&&!(cfg[s]>0)?"4 5":"none"},svg);
+    const t=el("text",{x:C+R[s]*0.71+4,y:C-R[s]*0.71-4,fill:"#a9b2d9","font-size":12,"font-weight":700},svg);t.textContent=SHELLS[s];
+  }
+  // Kern
+  const A=EL[Z]?EL[Z][2]:Z, N=A-Z, parts=[];for(let i=0;i<Z;i++)parts.push("p");for(let i=0;i<N;i++)parts.push("n");
+  const r0=seeded("k"+Z);parts.sort(()=>r0()-.5);
+  const g=el("g",{},svg);const pr=parts.length>24?3:3.6;
+  el("circle",{cx:C,cy:C,r:Math.max(10,pr*1.25*Math.sqrt(parts.length)+pr+2),fill:"rgba(255,107,107,.08)"},g);
+  parts.forEach((p,i)=>{const a=i*2.39996,rr=pr*1.15*Math.sqrt(i);el("circle",{cx:C+rr*Math.cos(a),cy:C+rr*Math.sin(a),r:pr,fill:p==="p"?"#ff6b6b":"#9aa5c4",stroke:"#0d1226","stroke-width":.6},g);});
+  // Elektronen
+  cfg.forEach((n,s)=>{
+    if(!n)return;const grp=el("g",{},svg);
+    for(let k=0;k<n;k++){const a=(2*Math.PI*k/n)-Math.PI/2;
+      el("circle",{cx:C+R[s]*Math.cos(a),cy:C+R[s]*Math.sin(a),r:6,fill:s===lastIdx?"#ffd166":"#5ce1e6",stroke:"#0d1226","stroke-width":1},grp);}
+    if(opts.animate){const dur=(6+s*3)+"s";el("animateTransform",{attributeName:"transform",type:"rotate",from:`0 ${C} ${C}`,to:`${s%2?-360:360} ${C} ${C}`,dur,repeatCount:"indefinite"},grp);}
+  });
+}
+
+/* ===== Level 1: Labor ===== */
+let paused=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function lab(){
+  const Z=+$("zSlider").value,e=EL[Z],c=conf(Z);
+  $("zOut").textContent=Z;$("labSym").innerHTML=`${e[0]} <small>${e[1]}</small>`;
+  drawAtom($("labAtom"),Z,c,{animate:true});
+  if(paused)$("labAtom").pauseAnimations();
+  const [hg,per]=pos(Z);
+  $("labInfo").innerHTML=`<div>Protonen<b>${Z}</b></div><div>Neutronen<b>${e[2]-Z}</b></div><div>Elektronen<b>${Z}</b></div><div>Schalen<b>${c.length}</b></div>
+   <div style="grid-column:span 2">Elektronenverteilung<b>${c.map((n,i)=>SHELLS[i]+": "+n).join(" · ")}</b></div>
+   <div>Außenelektronen<b style="color:var(--acc2)">${c[c.length-1]}</b></div><div>im PSE<b>${per}. Periode, ${ROMAN[hg]}. HG</b></div>`;
+  $("labAtom").setAttribute("aria-label",`Schalenmodell von ${e[1]}: ${Z} Protonen, ${e[2]-Z} Neutronen, Elektronenverteilung ${c.join(", ")}`);
+}
+$("zSlider").addEventListener("input",lab);
+$("pauseBtn").addEventListener("click",()=>{paused=!paused;const s=$("labAtom");paused?s.pauseAnimations():s.unpauseAnimations();$("pauseBtn").textContent=paused?"▶ Animation starten":"⏸ Animation anhalten";});
+
+/* ===== Level 2: Baukasten ===== */
+function bRender(){
+  $("bProg").innerHTML=BUILD.map((_,i)=>`<i class="${i<S.bi?"ok":i===S.bi?"cur":""}"></i>`).join("");
+  if(S.bi>=BUILD.length){$("bTarget").innerHTML="🎉 <b>Alle Atome gebaut!</b> Weiter zu Level 3.";$("bCtl").innerHTML="";$("bCheck").style.display="none";$("bHint").style.display="none";$("bNext").style.display="none";$("bHintTxt").textContent="";drawAtom($("buildAtom"),20,conf(20),{});return;}
+  const Z=BUILD[S.bi],e=EL[Z];
+  $("bTarget").innerHTML=`Baue: <b>${e[1]} (${e[0]})</b> · Ordnungszahl <b>${Z}</b>`;
+  $("bCtl").innerHTML=SHELLS.map((s,i)=>`<div class="s"><span class="name">${s}-Schale</span><button data-s="${i}" data-d="-1" aria-label="${s}-Schale minus">−</button><output>${S.cfg[i]}</output><button data-s="${i}" data-d="1" aria-label="${s}-Schale plus">+</button></div>`).join("")
+    +`<div class="lead" style="font-size:.9rem">Elektronen gesamt: <b>${S.cfg.reduce((a,b)=>a+b,0)}</b> von ${Z}</div>`;
+  drawAtom($("buildAtom"),Z,S.cfg,{showAll:true});
+  const hints=[`Ein ${e[1]}-Atom hat ${Z} Protonen – also auch ${Z} Elektronen.`,"Fülle zuerst die K-Schale (max. 2), dann die L-Schale (max. 8), dann die M-Schale (max. 8).",`Lösung: ${conf(Z).join(" · ")} (diese Aufgabe bringt jetzt 0 Punkte)`];
+  $("bHintTxt").innerHTML=hints.slice(0,S.bh).map(h=>"💡 "+h).join("<br>");
+  $("bHint").style.display=S.bh>=3?"none":"";$("bHint").textContent=`💡 Tipp ${S.bh+1} (−1)`;
+}
+$("bCtl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.s;S.cfg[i]=Math.max(0,Math.min(8,S.cfg[i]+ +b.dataset.d));$("bFb").textContent="";save();bRender();});
+$("bHint").addEventListener("click",()=>{S.bh++;save();bRender();});
+$("bCheck").addEventListener("click",()=>{
+  const Z=BUILD[S.bi],sol=conf(Z),c=S.cfg,tot=c.reduce((a,b)=>a+b,0),fb=$("bFb");
+  const ok=SHELLS.every((_,i)=>(sol[i]||0)===c[i]);
+  if(ok){let p=S.bh>=3?0:Math.max(1,PTS.build-S.bw-S.bh);fb.className="fb ok";fb.innerHTML=`✔ Perfekt gebaut! +${p}<span class="ex">${EL[Z][1]}: ${sol.join(" · ")} → ${sol[sol.length-1]} Außenelektron(en).</span>`;
+    addScore(p);$("bCheck").style.display="none";$("bHint").style.display="none";$("bNext").style.display="";return;}
+  S.bw++;save();fb.className="fb bad";
+  if(tot!==Z)fb.textContent=`Die Gesamtzahl stimmt nicht: Du hast ${tot} Elektronen verteilt, ${EL[Z][1]} hat aber ${Z}.`;
+  else if(c[0]>2)fb.textContent="Die Anzahl stimmt – aber auf die K-Schale passen nur 2 Elektronen!";
+  else if(c[1]>8||c[2]>8)fb.textContent="Die Anzahl stimmt – aber eine Schale ist überfüllt (L und M max. 8).";
+  else fb.textContent="Die Anzahl stimmt – aber denke daran: Erst die inneren Schalen voll machen, dann außen weiter.";
+});
+$("bNext").addEventListener("click",()=>{S.bi++;S.bw=0;S.bh=0;S.cfg=[0,0,0,0];$("bFb").textContent="";$("bCheck").style.display="";$("bNext").style.display="none";save();bRender();updNav();});
+
+/* ===== Level 4: PSE ===== */
+function pseRender(){
+  let h="";for(let g=1;g<=8;g++)h+=`<div class="h">${ROMAN[g]}</div>`;
+  for(let p=1;p<=4;p++)for(let g=1;g<=8;g++){
+    let Z=null;for(let z=1;z<=20;z++){const[a,b]=pos(z);if(a===g&&b===p)Z=z;}
+    h+=Z?`<button class="cell" data-z="${Z}" aria-label="${EL[Z][1]}"><small>${Z}</small><b>${EL[Z][0]}</b></button>`:`<div class="cell empty"></div>`;}
+  $("pse").innerHTML=h;rRender();
+}
+function rRender(){
+  $("rProg").innerHTML=RIDDLES.map((_,i)=>`<i class="${i<S.ri?"ok":i===S.ri?"cur":""}"></i>`).join("");
+  document.querySelectorAll("#pse .cell[data-z]").forEach(c=>c.classList.toggle("ok",RIDDLES.slice(0,S.ri).some(r=>r.z===+c.dataset.z)));
+  if(S.ri>=RIDDLES.length){$("riddle").innerHTML="🎉 <b>Alle Rätsel gelöst!</b>";$("rHint").style.display="none";$("rHintTxt").textContent="";return;}
+  $("riddle").textContent=`Rätsel ${S.ri+1}: „${RIDDLES[S.ri].t}“`;
+  $("rHint").style.display=S.rh?"none":"";$("rHintTxt").textContent=S.rh?"💡 "+RIDDLES[S.ri].h:"";
+}
+$("pse").addEventListener("click",e=>{
+  const c=e.target.closest(".cell[data-z]");if(!c||S.ri>=RIDDLES.length)return;const r=RIDDLES[S.ri],Z=+c.dataset.z,fb=$("rFb");
+  if(Z===r.z){const p=Math.max(0,Math.max(1,PTS.riddle-S.rw)-S.rh);const cc=conf(Z);
+    fb.className="fb ok";fb.innerHTML=`✔ Richtig: ${EL[Z][1]}! +${p}<span class="ex">Verteilung ${cc.join(" · ")} → ${cc.length} Schale(n), ${cc[cc.length-1]} Außenelektron(en).</span>`;
+    S.ri++;S.rw=0;S.rh=0;addScore(p);rRender();}
+  else{S.rw++;save();c.classList.remove("bad");void c.offsetWidth;c.classList.add("bad");const cc=conf(Z);
+    fb.className="fb bad";fb.textContent=`Nicht ${EL[Z][1]} – das hat ${cc.length} Schale(n) und ${cc[cc.length-1]} Außenelektron(en). Versuch's nochmal!`;}
+});
+$("rHint").addEventListener("click",()=>{S.rh=1;save();rRender();});
+
+/* ===== Selbsteinschätzung ===== */
+const SELF=["Ich kann den Aufbau eines Atoms (Kern, Hülle, Teilchen) beschreiben.","Ich kann die Elektronen eines Atoms auf die Schalen verteilen.","Ich kann aus dem PSE Schalenzahl und Außenelektronen ablesen."];
+const FACES=["😕","🙂","😎"];
+function selfRender(id,key,bonusMsg){
+  const box=$(id);box.innerHTML=SELF.map((s,i)=>`<div class="self"><span>${s}</span><div class="faces">${FACES.map((f,j)=>`<button data-i="${i}" data-j="${j}" class="${S[key][i]===j?"on":""}" aria-label="${["noch unsicher","ganz gut","sicher"][j]}">${f}</button>`).join("")}</div></div>`).join("");
+  box.onclick=e=>{const b=e.target.closest("button");if(!b)return;const before=Object.keys(S[key]).length;S[key][b.dataset.i]=+b.dataset.j;
+    if(before<3&&Object.keys(S[key]).length===3)addScore(PTS.self,bonusMsg);else{save();updNav();}selfRender(id,key,bonusMsg);if(key==="selfOut")cmpRender();};
+}
+const VORST=["Wie eine kleine, feste Kugel","Wie ein Mini-Sonnensystem mit Planeten","Wie eine Wolke um einen Kern","Keine Ahnung – lass mich überraschen"];
+function vorstRender(){
+  $("vorstellung").innerHTML=VORST.map((v,i)=>`<button class="opt ${S.vorst===i?"ok":""}" data-i="${i}">${v}</button>`).join("");
+  $("vorstellung").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.vorst=+b.dataset.i;save();vorstRender();};
+  const back=["Du hast dir das Atom als <b>feste Kugel</b> vorgestellt (wie Dalton). Prüfe bei den Aussagen 2 und 7, ob das noch passt!",
+   "Du hast dir das Atom als <b>Mini-Sonnensystem</b> vorgestellt – wie das Schalenmodell. Aber stimmt das wirklich? Schau dir Aussage 1 genau an!",
+   "Du hast dir eine <b>Wolke</b> vorgestellt – damit bist du schon nah am modernen Orbitalmodell. Was bedeutet das für Aussage 1?",
+   "Du warst offen für Überraschungen – hier kommen sie! 😉"];
+  $("vorstellungBack").innerHTML=S.vorst===null?"<b>Rückblick Check-in:</b> Denk an deine eigene Vorstellung vom Atom. Welche Aussagen passen dazu?":"<b>Rückblick Check-in:</b> "+back[S.vorst];
+}
+function cmpRender(){
+  if(Object.keys(S.selfOut).length<3||Object.keys(S.selfIn).length<3){$("cmp").innerHTML="";return;}
+  $("cmp").innerHTML="<b>Vorher → nachher:</b><br>"+SELF.map((s,i)=>`<div class="cmp">${FACES[S.selfIn[i]]} → ${FACES[S.selfOut[i]]} <span style="font-size:.9rem;color:var(--mute)">${s}</span></div>`).join("")
+   +`<p class="lead">Wo bist du noch unsicher? Notiere im Heft, was du wiederholen möchtest.</p>`;
+}
+
+/* ===== Finale ===== */
+function renderFin(){
+  $("finTeam").textContent=S.team?("Team „"+S.team+"“"):"Euer Ergebnis";
+  $("finScore").innerHTML=`${S.score} <small>Punkte</small>`;$("finMax").textContent=`von maximal ${MAX} möglichen Punkten`;
+  const pc=S.score/MAX;$("finRank").textContent=pc>=.8?"🏆 Atom-Meister:in":pc>=.6?"🔬 Schalen-Profi":pc>=.4?"⚛️ Elektronen-Entdecker:in":"🧪 Atom-Azubi";
+  const B=[["l1","🔬","Labor-Forscher:in"],["l2","🧩","Atom-Architekt:in"],["l3","🕵️","Mythbuster"],["l4","🔎","PSE-Detektiv:in"],["l5","👾","Boss besiegt"]];
+  $("badges").innerHTML=B.map(([k,e,n])=>`<div class="badge ${levelDone(k)?"got":""}"><span class="e">${e}</span>${n}</div>`).join("")
+    +`<div class="badge ${(S.maxStreak||0)>=5?"got":""}"><span class="e">🔥</span>Combo-König:in</div>`;
+  cmpRender();
+}
+$("merkBtn").addEventListener("click",()=>{S.merk=!S.merk;save();$("merk").classList.toggle("reveal",S.merk);$("merkBtn").textContent=S.merk?"Lösung verdecken 🙈":"Lösung aufdecken 👀";});
+let resetArm=false;
+$("resetBtn").addEventListener("click",()=>{if(!resetArm){resetArm=true;$("resetBtn").textContent="⚠️ Wirklich alles löschen? Nochmal tippen";setTimeout(()=>{resetArm=false;$("resetBtn").textContent="↺ Alles zurücksetzen";},4000);return;}
+  try{localStorage.removeItem(KEY);}catch(e){}location.reload();});
+
+/* ===== Glossar & PhET ===== */
+$("glosBtn").onclick=()=>$("glos").classList.add("on");
+$("glosClose").onclick=()=>$("glos").classList.remove("on");
+$("glos").onclick=e=>{if(e.target.id==="glos")$("glos").classList.remove("on");};
+$("phetBtn").onclick=()=>{$("phet").innerHTML='<iframe src="https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_de.html" title="PhET Simulation: Baue ein Atom" allowfullscreen></iframe>';};
+$("team").value=S.team;$("team").addEventListener("input",e=>{S.team=e.target.value;save();});
+
+/* ===== Start ===== */
+selfRender("selfIn","selfIn","+3 Punkte für den Check-in!");
+selfRender("selfOut","selfOut","+3 Punkte für den Check-out!");
+vorstRender();
+["l1","l3","l4"].forEach(l=>renderQs(l,false));renderQs("l5",true);
+$("streak").textContent=S.streak;
+if(paused)$("pauseBtn").textContent="▶ Animation starten";
+lab();bRender();pseRender();
+$("merk").classList.toggle("reveal",S.merk);if(S.merk)$("merkBtn").textContent="Lösung verdecken 🙈";
+$("score").textContent=S.score;go("start");
+</script>
+</body>
+</html>
