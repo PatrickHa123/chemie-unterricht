@@ -220,6 +220,15 @@ th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-a
 .badge{display:none;align-items:center;gap:12px;background:linear-gradient(135deg,#fff7d6,#ffe9c2);border:2px solid var(--gelb);border-radius:18px;padding:14px 18px;margin:20px 0;font-weight:700}
 .badge.show{display:flex}
 .badge .big{font-size:40px}
+figure.wm{margin:14px 0;background:#fff;border-radius:16px;padding:10px;box-shadow:var(--sh)}
+figure.wm img{width:100%;height:auto;border-radius:10px;display:block;background:#f2eee8}
+figure.wm figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+figure.wm figcaption small{display:block;font-size:12px}
+.wmrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ghs img.gi{width:96px;height:96px}
+.mem button img.gi{width:80%;height:auto}
+.etikett .row img.gi{width:46px;height:46px}
+.icon img.gi{width:30px;height:30px}
 footer{padding:40px 0 60px;color:var(--muted);font-size:14px}
 footer a{color:var(--muted)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -410,7 +419,7 @@ footer a{color:var(--muted)}
     <div class="card">
       <p>Gefährliche Stoffe tragen ein rotes Karo mit einem Zeichen. Weltweit gelten die gleichen <b>neun GHS-Piktogramme</b> (GHS = weltweit einheitliches System). Tippe auf eine Karte, um sie umzudrehen.</p>
       <div class="ghsgrid" id="ghsgrid"></div>
-      <p style="font-size:14px;color:var(--muted);margin-top:10px">Vereinfachte Zeichnungen. Die Originalpiktogramme findest du im Buch auf S. 19 und auf jeder Verpackung.</p>
+      <p style="font-size:14px;color:var(--muted);margin-top:10px">Piktogramme: UNECE, über <a href="https://commons.wikimedia.org/wiki/Category:GHS_pictograms" target="_blank" rel="noopener">Wikimedia Commons</a>, gemeinfrei. Ohne Internet erscheinen vereinfachte Zeichnungen. Vergleiche mit dem Buch S. 19.</p>
     </div>
 
     <div class="game">
@@ -512,6 +521,11 @@ footer a{color:var(--muted)}
         <p>Die gelbe Flamme ist gut sichtbar. Deshalb lässt man sie brennen, wenn man gerade nicht erhitzt: „<b>Parkflamme</b>“.</p>
       </div>
     </div>
+    <figure class="wm">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bunsen_burner_flame_types.jpg?width=900" alt="Foto: vier Flammen eines Gasbrenners nebeneinander, von links gelb leuchtend bis blau rauschend" loading="lazy">
+      <figcaption><b>Vier Flammen – ein Brenner.</b> Von links nach rechts: Luftzufuhr geschlossen (gelb, leuchtend) bis Luftzufuhr ganz offen (blau, rauschend). <span class="tag heft">✏️ Heft</span> Ordne die Begriffe leuchtend, nichtleuchtend und rauschend den Flammen zu.
+      <small>Foto: Arthur Jan Fijałkowski, <a href="https://commons.wikimedia.org/wiki/File:Bunsen_burner_flame_types.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY-SA</small></figcaption>
+    </figure>
 
     <div class="game">
       <h4>🎮 Gasbrenner-Simulator <span class="pill">+15 XP</span></h4>
@@ -587,6 +601,10 @@ footer a{color:var(--muted)}
           <li>Halte die Spitze in den Rand der Flamme. Notiere die Farbe.</li>
           <li>Stäbchen ausglühen, nächstes Salz. Nie zwei Salze an einem Stäbchen!</li>
         </ol>
+        <div class="wmrow">
+          <figure class="wm"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Flametest--Na.swn.jpg?width=400" alt="Foto: Gasbrennerflamme leuchtend gelb gefärbt durch ein Natriumsalz" loading="lazy"><figcaption><b>Natrium: gelb</b><small>Foto: Søren Wedel Nielsen, <a href="https://commons.wikimedia.org/wiki/File:Flametest--Na.swn.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY-SA 2.5</small></figcaption></figure>
+          <figure class="wm"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Flametest--Cu.swn.jpg?width=400" alt="Foto: Gasbrennerflamme grün gefärbt durch ein Kupfersalz" loading="lazy"><figcaption><b>Kupfer: grün</b> (nur Lehrkraft)<small>Foto: Søren Wedel Nielsen, <a href="https://commons.wikimedia.org/wiki/File:Flametest--Cu.swn.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY-SA 2.5</small></figcaption></figure>
+        </div>
         <p>Probiere es auch im Simulator unten aus. Manche Salze sind zu gefährlich für den Schülerversuch – die zeigt euch die Lehrkraft.</p>
       </div>
     </div>
@@ -645,6 +663,11 @@ footer a{color:var(--muted)}
     <div class="phase">Experiment · Rotkohl oder Blaukraut?</div>
     <div class="card">
       <p>Kocht man Rotkohl in Wasser, ist er blau-violett. Mit Apfelstückchen zubereitet, wird er rötlich. Im Rotkohl steckt ein natürlicher <b>Farbstoff</b> – ähnlich wie in den Zaubermalern.</p>
+      <figure class="wm" style="max-width:640px">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Indikator-Blaukraut.JPG?width=900" alt="Foto: Reihe von Reagenzgläsern mit Rotkohlsaft in verschiedenen Farben von rot über violett und blau bis grün und gelb" loading="lazy">
+        <figcaption><b>Ein Saft – viele Farben.</b> Erinnert dich das an etwas? 🔍 Beschreibe, was sich von links nach rechts verändert.
+        <small>Foto: Supermartl, <a href="https://commons.wikimedia.org/wiki/File:Indikator-Blaukraut.JPG" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY-SA 3.0</small></figcaption>
+      </figure>
     </div>
     <div class="prakt">
       <header><span>PRAKTIKUM · Rotkohl oder Blaukraut? (Buch S. 24, B)</span><span>👥 2er-/3er-Team · 30 Min.</span></header>
@@ -718,6 +741,7 @@ footer a{color:var(--muted)}
       <h4>Quellen und weitere Infos</h4>
       <ul class="task">
         <li>Buch: <i>Chemie heute 1</i>, Westermann, S. 10–25 (BiBox)</li>
+        <li>Fotos: <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> – freie Mediensammlung, jedes Bild mit Urheber und Lizenz</li>
         <li><a href="https://www.baua.de/EN/Topics/Chemicals-biological-agents/Hazardous-substances/Classification-and-labelling/Labelling-elements/Hazard-pictograms-and-signal-words" target="_blank" rel="noopener">BAuA: Gefahrenpiktogramme und Signalwörter</a> (Bundesanstalt für Arbeitsschutz)</li>
         <li><a href="https://www.suva.ch/de-ch/download/factsheets/ghs-gefahrenpiktogramme---uebersicht-und-bedeutung/ghs-gefahrenpiktogramme---uebersicht-und-bedeutung--88353.d" target="_blank" rel="noopener">Suva: GHS-Gefahrenpiktogramme – Übersicht und Bedeutung</a></li>
       </ul>
@@ -728,7 +752,9 @@ footer a{color:var(--muted)}
 
 <footer class="wrap">
   <p>Chemie-Start Jg. 7 · UV 7.1 Stoffe im Alltag · Kaiserin-Augusta-Schule Köln · Herr Hafner</p>
-  <p><a href="https://patrickha123.github.io/chemie-unterricht/impressum.html">Impressum</a> · <a href="https://patrickha123.github.io/chemie-unterricht/datenschutz.html">Datenschutz</a> · Diese Seite lädt keine externen Inhalte. XP werden nur lokal in deinem Browser gespeichert.</p>
+  <p><b>Bildnachweis:</b> Fotos und GHS-Piktogramme von Wikimedia Commons (Urheber und Lizenz jeweils am Bild). Alle übrigen Grafiken: eigene Zeichnungen.</p>
+  <p><b>Hinweis zum Datenschutz:</b> Die Fotos und Piktogramme werden direkt von Wikimedia Commons (Wikimedia Foundation, USA) geladen. Dabei wird deine IP-Adresse an Wikimedia übertragen. Es gibt keine Cookies und kein Tracking. XP und Antworten werden nur lokal in deinem Browser gespeichert. <button type="button" class="btn small ghost" id="wipe">Meine Eingaben auf diesem Gerät löschen</button></p>
+  <p><a href="../../impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
 </footer>
 
 <script>
@@ -830,7 +856,10 @@ const sym={
  GHS08:'<g fill="#111"><circle cx="50" cy="30" r="7"/><path d="M36 76 V48 Q36 40 50 40 Q64 40 64 48 V76Z"/></g><polygon points="50,47 53,55 61,55 55,60 57,68 50,63 43,68 45,60 39,55 47,55" fill="#fff"/>',
  GHS09:'<g fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round"><path d="M36 74 V38 M36 50 L28 42 M36 46 L44 36 M36 58 L42 52"/><path d="M26 76 H74"/></g><path d="M50 66 Q60 58 70 66 Q60 72 50 66Z M70 66 L76 61 V71Z" fill="#111"/>'};
 const ghs=[['GHS01','explosiv','Kann explodieren, z. B. durch Schlag oder Erwärmung.'],['GHS02','entzündbar','Fängt leicht Feuer: von Flammen fernhalten!'],['GHS03','brandfördernd','Fördert die Verbrennung anderer Stoffe.'],['GHS04','Gas unter Druck','Gasflasche: kann bei Erwärmung platzen.'],['GHS05','ätzend','Zerstört Haut, Augen und Metalle.'],['GHS06','giftig','Schon kleine Mengen können tödlich sein.'],['GHS07','Achtung, gesundheitsschädlich','Reizt Haut, Augen oder Atemwege.'],['GHS08','gesundheitsgefährdend','Kann langfristig krank machen, z. B. Krebs.'],['GHS09','umweltgefährdend','Giftig für Fische und andere Wasserlebewesen.']];
-const dia=(id,size)=>`<svg viewBox="0 0 100 100" ${size?`width="${size}" height="${size}"`:''} aria-hidden="true"><rect x="18" y="18" width="64" height="64" transform="rotate(45 50 50)" fill="#fff" stroke="#d40000" stroke-width="7" rx="3"/>${sym[id]}</svg>`;
+const dia0=(id,size)=>`<svg viewBox="0 0 100 100" ${size?`width="${size}" height="${size}"`:''} aria-hidden="true"><rect x="18" y="18" width="64" height="64" transform="rotate(45 50 50)" fill="#fff" stroke="#d40000" stroke-width="7" rx="3"/>${sym[id]}</svg>`;
+const ghsFile={GHS01:'explos',GHS02:'flamme',GHS03:'rondflam',GHS04:'bottle',GHS05:'acid',GHS06:'skull',GHS07:'exclam',GHS08:'silhouette',GHS09:'pollu'};
+window.ghsFallback=img=>{const t=document.createElement('span');t.innerHTML=dia0(img.dataset.id);img.replaceWith(t.firstChild)};
+const dia=id=>`<img class="gi" src="https://commons.wikimedia.org/wiki/Special:FilePath/GHS-pictogram-${ghsFile[id]}.svg?width=200" alt="Piktogramm ${id}" data-id="${id}" loading="lazy" onerror="ghsFallback(this)">`;
 $('#ghsgrid').innerHTML=ghs.map(([id,n,d])=>`<button type="button" class="ghs" aria-label="${id}: ${n}. Antippen zum Umdrehen"><div class="in"><div class="f">${dia(id)}<small>${id}</small></div><div class="b"><b>${n}</b><span>${d}</span></div></div></button>`).join('');
 $$('.ghs').forEach(b=>b.onclick=()=>b.classList.toggle('flip'));
 
@@ -863,7 +892,7 @@ const icons={
  brille:['Schutzbrille','<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="6" fill="#1f56ad"/><circle cx="13" cy="21" r="6" fill="none" stroke="#fff" stroke-width="3"/><circle cx="27" cy="21" r="6" fill="none" stroke="#fff" stroke-width="3"/><path d="M19 21h2M7 19 4 16M33 19l3-3" stroke="#fff" stroke-width="3"/></svg>'],
  haare:['Haare zusammenbinden','<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="6" fill="#1f56ad"/><circle cx="20" cy="17" r="8" fill="#fff"/><path d="M26 12 q8 2 6 10" stroke="#fff" stroke-width="3" fill="none"/><rect x="12" y="26" width="16" height="9" rx="4" fill="#fff"/></svg>'],
  flamm:['offene Flamme','<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="6" fill="#e8582a"/><path d="M20 7c4 6 8 9 7 16-1 6-4 9-7 9s-7-3-7-8c0-4 3-5 3-9 2 3 3 5 4 6 1-4 1-9 0-14z" fill="#fff"/></svg>'],
- ausruf:['Achtung (GHS07)','<svg viewBox="0 0 100 100">'+'<rect x="18" y="18" width="64" height="64" transform="rotate(45 50 50)" fill="#fff" stroke="#d40000" stroke-width="7" rx="3"/>'+'<rect x="46" y="26" width="8" height="32" rx="3" fill="#111"/><circle cx="50" cy="68" r="5" fill="#111"/></svg>'],
+ ausruf:['Achtung (GHS07)',dia('GHS07')],
  waschb:['Waschbecken','<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="6" fill="#5b6675"/><path d="M8 20h24v4a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8z" fill="#fff"/><path d="M20 8v8M16 8h8" stroke="#fff" stroke-width="3"/></svg>']};
 [['ic-brille','brille'],['ic-haare','haare'],['ic-flamm','flamm'],['ic-brille2','brille'],['ic-haare2','haare'],['ic-brille3','brille'],['ic-ausruf','ausruf'],['ic-brille4','brille'],['ic-ausruf2','ausruf'],['ic-waschb','waschb']].forEach(([id,k])=>{const e=document.getElementById(id);if(e)e.innerHTML=icons[k][1]+icons[k][0]});
 
@@ -980,6 +1009,7 @@ const gl=[['Chemie','Naturwissenschaft von den Stoffen, ihren Eigenschaften und 
 $('#gloss').innerHTML=gl.map(([t,d])=>`<div><b>${esc(t)}</b>${esc(d)}</div>`).join('');
 
 updXP();
+$('#wipe').onclick=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith('chstart7-')).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()};
 })();
 </script>
 </body>
