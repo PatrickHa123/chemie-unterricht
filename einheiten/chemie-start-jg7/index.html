@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chemie-Start · Das Zaubertrank-Rätsel · Jg. 7</title>
+<meta name="description" content="Einstieg in den Chemieunterricht Jahrgang 7 (UV 7.1 Stoffe im Alltag): Was ist Chemie, Stoffe und Körper, sicher experimentieren, Gasbrenner, naturwissenschaftlich arbeiten.">
+<style>
+/* VOICE: neugierig, ein bisschen magisch, aber klar – „Chemie ist kein Zauber, sondern Forschung“
+   IDEA: ein Rätsel (der Zaubertrank) zieht sich durch vier Missionen und wird am Ende gelöst
+   COLOUR: Orange des Buchs (Chemie heute) + Regenbogen des Rotkohlsafts als Akzentskala
+   TYPE: System-Rundschrift (keine externen Fonts → kein Datentransfer) */
+:root{
+  --bg:#fbf8f4;--card:#fff;--ink:#1d1b26;--muted:#5f5b6b;--line:#e8e2da;
+  --or:#e8582a;--or2:#ff8a3d;--orbg:#fff0e8;
+  --rot:#d7263d;--pink:#e0559a;--vio:#7b3fa0;--blau:#2f6fd6;--tuerkis:#109c9c;--gruen:#2e9e4f;--gelb:#e8b400;
+  --ok:#1f8a4c;--okbg:#e7f6ec;--no:#c62f3b;--nobg:#fdeaea;
+  --r:18px;--sh:0 2px 0 rgba(29,27,38,.06),0 8px 24px -12px rgba(29,27,38,.18);
+  --font:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--font);overflow-x:clip}
+img,svg{max-width:100%}
+h1,h2,h3,h4{line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+h2{font-size:clamp(26px,4vw,38px)}
+h3{font-size:22px;margin-top:1.4em}
+h4{font-size:18px}
+p{margin:0 0 .8em}
+a{color:var(--blau)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blau);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+
+/* NAV */
+nav.top{position:sticky;top:0;z-index:50;background:rgba(251,248,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:8px;align-items:center;min-height:62px;overflow-x:auto;scrollbar-width:none}
+nav.top a{flex:0 0 auto;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px;display:flex;align-items:center;gap:6px;min-height:44px}
+nav.top a:hover{background:var(--orbg)}
+nav.top a .d{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#fff;background:var(--c,#999)}
+nav.top a.done .d{background:var(--ok)}
+.xp{margin-left:auto;flex:0 0 auto;background:var(--ink);color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px;display:flex;gap:6px;align-items:center}
+.xp b{color:var(--gelb)}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 85% 10%,#ffd0b8 0,transparent 55%),linear-gradient(160deg,#fff4ec,#fbf8f4 60%);padding:56px 0 40px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+.kicker{display:inline-block;background:var(--or);color:#fff;font-weight:700;font-size:14px;letter-spacing:.04em;padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.hero h1{font-size:clamp(38px,6.5vw,68px);letter-spacing:-.02em}
+.hero h1 span{background:linear-gradient(90deg,var(--rot),var(--pink),var(--vio),var(--blau),var(--tuerkis),var(--gruen),var(--gelb));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:20px;color:var(--muted);max-width:34ch}
+.glasses{display:flex;gap:10px;justify-content:center;align-items:flex-end;padding:10px}
+.glasses svg{width:19%;height:auto}
+.liq{transition:fill 1.2s ease, opacity 1s}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--or);color:#fff;font-weight:700;padding:12px 20px;border-radius:14px;min-height:48px;box-shadow:0 3px 0 #b8401b;text-decoration:none}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #b8401b}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 3px 0 var(--line);border:1px solid var(--line)}
+.btn.small{padding:8px 14px;min-height:40px;font-size:15px}
+
+/* ROADMAP */
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0}
+@media(max-width:860px){.road{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.road{grid-template-columns:1fr}}
+.road a{background:var(--card);border-radius:var(--r);padding:16px;text-decoration:none;color:var(--ink);box-shadow:var(--sh);border-top:6px solid var(--c);display:block}
+.road a small{color:var(--muted);font-weight:600}
+.road a strong{display:block;font-size:19px;margin:4px 0}
+.road a span{font-size:15px;color:var(--muted)}
+
+/* MISSION */
+section.mission{padding:56px 0 24px;border-bottom:1px dashed var(--line)}
+.mhead{display:flex;gap:18px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+.mnum{width:70px;height:70px;border-radius:22px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:30px;font-weight:800;flex:0 0 auto;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.mhead p{margin:0;color:var(--muted)}
+.ziele{background:var(--card);border-radius:var(--r);padding:14px 18px;box-shadow:var(--sh);margin:0 0 20px}
+.ziele summary{font-weight:700;cursor:pointer;min-height:32px;display:flex;align-items:center}
+.ziele ul{margin:8px 0 0;padding-left:22px}
+.card{background:var(--card);border-radius:var(--r);padding:20px;box-shadow:var(--sh);margin:18px 0}
+.card.or{background:var(--orbg)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:#efeaf7;color:var(--vio);margin:0 6px 8px 0}
+.tag.heft{background:#e6f0ff;color:var(--blau)}
+.tag.exp{background:#e5f7f2;color:#0b7d6b}
+.tag.koop{background:#fff4d6;color:#8a6200}
+.tag.star{background:#fde8f1;color:#b0306f}
+.phase{display:flex;gap:10px;align-items:baseline;font-weight:700;color:var(--or);font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin:34px 0 4px}
+.phase::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--or2),transparent)}
+ol.task,ul.task{padding-left:22px;margin:.4em 0 .8em}
+ol.task li,ul.task li{margin:.35em 0}
+.lvl{font-size:13px;letter-spacing:2px;color:var(--or);white-space:nowrap}
+
+/* HILFEN */
+details.help{border:1px solid var(--line);border-radius:14px;margin:8px 0;background:#fff}
+details.help summary{padding:10px 14px;cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+details.help summary::-webkit-details-marker{display:none}
+details.help summary::before{content:"💡"}
+details.help.sol summary::before{content:"✅"}
+details.help > div{padding:0 14px 12px}
+details.help[open]{background:#fffdf5}
+
+/* GAMES */
+.game{background:linear-gradient(160deg,#2a2440,#1d1b26);color:#fff;border-radius:22px;padding:20px;margin:22px 0;box-shadow:var(--sh)}
+.game h4{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.game h4 .pill{background:var(--gelb);color:#1d1b26;font-size:13px;padding:3px 10px;border-radius:999px}
+.game p{color:#d9d4ea}
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:10px;border-radius:14px;background:rgba(255,255,255,.06);margin-bottom:12px}
+.chip{background:#fff;color:var(--ink);border:2px solid transparent;border-radius:12px;padding:8px 12px;font-weight:600;min-height:44px;display:inline-flex;gap:6px;align-items:center}
+.chip.sel{border-color:var(--gelb);box-shadow:0 0 0 3px rgba(232,180,0,.35)}
+.chip.right{background:var(--okbg);color:var(--ok)}
+.chip.wrong{animation:shake .4s;background:var(--nobg);color:var(--no)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.bin{border:2px dashed rgba(255,255,255,.35);border-radius:16px;padding:10px;min-height:110px;background:rgba(255,255,255,.04);text-align:left}
+.bin > b{display:block;margin-bottom:6px;font-size:16px}
+.bin .in{display:flex;flex-wrap:wrap;gap:6px}
+.bin.hot{border-color:var(--gelb);background:rgba(232,180,0,.12)}
+.gmsg{margin-top:10px;font-weight:700;min-height:1.4em}
+.gmsg.ok{color:#8ff0b2}
+.mc{display:grid;gap:8px;margin:8px 0 16px}
+.mc button{text-align:left;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.15);color:#fff;border-radius:12px;padding:10px 14px;min-height:48px}
+.mc button.right{background:#1f8a4c;border-color:#8ff0b2}
+.mc button.wrong{background:#8c2430;border-color:#ff9aa5}
+.qcount{font-size:14px;color:#bdb6d6}
+.order li{list-style:none}
+.order{padding:0;margin:0;display:grid;gap:8px}
+.order button{width:100%;text-align:left;background:#fff;color:var(--ink);border:0;border-radius:12px;padding:10px 14px;min-height:48px;font-weight:600;display:flex;gap:10px;align-items:center}
+.order button .no{width:28px;height:28px;border-radius:50%;background:#eee;display:grid;place-items:center;font-size:14px;flex:0 0 auto}
+.order button.placed{background:var(--okbg);color:var(--ok)}
+.order button.placed .no{background:var(--ok);color:#fff}
+.order button.wrong{animation:shake .4s;background:var(--nobg)}
+
+/* MEMORY */
+.mem{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+@media(max-width:700px){.mem{grid-template-columns:repeat(3,1fr)}}
+.mem button{aspect-ratio:1/1;border:0;border-radius:14px;background:linear-gradient(145deg,var(--or),var(--pink));color:#fff;font-weight:700;font-size:13px;padding:6px;display:grid;place-items:center;position:relative}
+.mem button.open,.mem button.found{background:#fff;color:var(--ink)}
+.mem button.found{outline:3px solid #8ff0b2}
+.mem button svg{width:80%;height:auto}
+.mem button .back{font-size:28px}
+
+/* CHECK-IN */
+.stmt{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.stmt:last-child{border:0}
+@media(max-width:600px){.stmt{grid-template-columns:1fr}}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;min-height:44px;font-size:15px;font-weight:600}
+.seg button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.reveal{font-size:15px;margin-top:6px;padding:8px 12px;border-radius:10px;display:none}
+.reveal.show{display:block}
+.reveal.ok{background:var(--okbg);color:#145c33}
+.reveal.no{background:#fff3d6;color:#6b4c00}
+
+/* GHS */
+.ghsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.ghs{background:#fff;border-radius:14px;padding:10px;text-align:center;box-shadow:var(--sh);border:0;perspective:600px;min-height:190px;position:relative}
+.ghs .in{transition:transform .5s;transform-style:preserve-3d;position:relative;height:100%;min-height:170px}
+.ghs.flip .in{transform:rotateY(180deg)}
+.ghs .f,.ghs .b{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.ghs .b{transform:rotateY(180deg);font-size:14px;padding:4px}
+.ghs svg{width:96px;height:96px}
+.ghs small{font-weight:700;color:var(--muted)}
+
+/* LABEL */
+.etikett{border:3px solid var(--ink);border-radius:12px;padding:14px;background:#fff;font-size:14px;max-width:560px}
+.etikett .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px}
+.etikett .row svg{width:46px;height:46px}
+.etikett .sig{font-weight:800;font-size:20px;color:var(--rot)}
+
+/* BURNER SIM */
+.sim{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:20px;align-items:start}
+@media(max-width:720px){.sim{grid-template-columns:1fr}}
+.simbox{background:linear-gradient(#232036,#16141f);border-radius:18px;padding:12px;position:relative}
+.simbox svg{width:100%;height:auto;display:block}
+.ctrl{display:grid;gap:14px}
+.ctrl label{font-weight:700;display:grid;gap:6px}
+.ctrl input[type=range]{width:100%;accent-color:var(--gelb);height:32px}
+.ctrl .row{display:flex;gap:8px;flex-wrap:wrap}
+.status{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 14px;min-height:72px}
+.status b{color:var(--gelb)}
+.warn{color:#ffb1b1!important}
+.salts{display:flex;flex-wrap:wrap;gap:8px}
+.salts button{background:#fff;color:var(--ink);border:0;border-radius:12px;padding:8px 12px;min-height:44px;font-weight:600}
+.salts button.on{outline:3px solid var(--gelb)}
+.flame-anim{animation:flick .18s infinite alternate;transform-origin:50% 100%}
+@keyframes flick{from{transform:scaleY(1) scaleX(1)}to{transform:scaleY(1.04) scaleX(.97)}}
+@media(prefers-reduced-motion:reduce){.flame-anim{animation:none}html{scroll-behavior:auto}}
+
+/* PRAKTIKUM */
+.prakt{border:2px solid var(--tuerkis);border-radius:var(--r);background:#fff;overflow:hidden;margin:18px 0}
+.prakt > header{background:var(--tuerkis);color:#fff;padding:10px 16px;font-weight:800;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.prakt > div{padding:16px}
+.icons{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.icon{display:inline-flex;align-items:center;gap:6px;background:#f2f6f8;border-radius:10px;padding:4px 10px;font-size:14px;font-weight:600}
+.icon svg{width:30px;height:30px}
+
+/* ROTKOHL LAB */
+.lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px}
+.tube{background:#fff;border:0;border-radius:16px;padding:10px 6px;box-shadow:var(--sh);display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:600;font-size:14px;color:var(--ink)}
+.tube svg{width:56px;height:96px}
+.scale{display:flex;height:22px;border-radius:999px;overflow:hidden;margin:10px 0 2px}
+.scale span{flex:1}
+.scalelab{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+
+/* RASTER */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.smile{display:flex;gap:4px}
+.smile button{border:2px solid var(--line);background:#fff;border-radius:10px;min-width:44px;min-height:44px;font-size:20px}
+.smile button.on{border-color:var(--or);background:var(--orbg)}
+.tablewrap{overflow-x:auto}
+
+/* GLOSSAR */
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.gloss div{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:var(--sh)}
+.gloss b{display:block;color:var(--or)}
+.say{background:#f4f0fb;border-left:5px solid var(--vio);border-radius:10px;padding:10px 14px;font-size:15px;margin:10px 0}
+.say b{color:var(--vio)}
+.ki{background:linear-gradient(135deg,#eaf3ff,#f6eaff);border-radius:var(--r);padding:18px;margin:18px 0;border:1px solid #d9d0f5}
+.badge{display:none;align-items:center;gap:12px;background:linear-gradient(135deg,#fff7d6,#ffe9c2);border:2px solid var(--gelb);border-radius:18px;padding:14px 18px;margin:20px 0;font-weight:700}
+.badge.show{display:flex}
+.badge .big{font-size:40px}
+footer{padding:40px 0 60px;color:var(--muted);font-size:14px}
+footer a{color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.pulse{animation:pulse 1.6s infinite}
+@keyframes pulse{50%{transform:scale(1.04)}}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Missionen">
+  <div class="wrap">
+    <a href="#start">🧪 Start</a>
+    <a href="#m1" style="--c:var(--rot)" data-m="1"><span class="d">1</span>Was ist Chemie?</a>
+    <a href="#m2" style="--c:var(--vio)" data-m="2"><span class="d">2</span>Sicher im Labor</a>
+    <a href="#m3" style="--c:var(--blau)" data-m="3"><span class="d">3</span>Gasbrenner</a>
+    <a href="#m4" style="--c:var(--gruen)" data-m="4"><span class="d">4</span>Forschen</a>
+    <a href="#glossar">📖 Glossar</a>
+    <span class="xp" aria-live="polite">⚗️ <b id="xp">0</b> XP</span>
+  </div>
+</nav>
+
+<header class="hero" id="start">
+  <div class="wrap">
+    <div>
+      <span class="kicker">CHEMIE · JAHRGANG 7 · DEIN START</span>
+      <h1>Das <span>Zaubertrank</span>-Rätsel</h1>
+      <p class="lead">Fünf leere Gläser. Eine violette Flüssigkeit. Plötzlich ein Regenbogen. Zauberei? In vier Missionen findest du heraus, wie Chemikerinnen und Chemiker so ein Rätsel lösen.</p>
+      <p style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn" id="pourBtn">▶ Zaubertrank gießen</button>
+        <a class="btn ghost" href="#m1">Zur Mission 1</a>
+      </p>
+    </div>
+    <div class="glasses" id="glasses" aria-label="Animation: Fünf Gläser färben sich rot, violett, blau, grün und gelb"></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="road">
+    <a href="#m1" style="--c:var(--rot)"><small>Mission 1 · Doppelstunde 1</small><strong>Was ist Chemie?</strong><span>Zaubertrank, Placemat, Stoffe und Körper</span></a>
+    <a href="#m2" style="--c:var(--vio)"><small>Mission 2 · Doppelstunde 2</small><strong>Sicher im Labor</strong><span>Laborregeln, Gefahren-Piktogramme, Entsorgung</span></a>
+    <a href="#m3" style="--c:var(--blau)"><small>Mission 3 · Doppelstunde 3</small><strong>Gasbrenner-Führerschein</strong><span>Brenner bedienen, Flammenzonen, Flammenfarben</span></a>
+    <a href="#m4" style="--c:var(--gruen)"><small>Mission 4 · Doppelstunde 4</small><strong>Wie Forscher denken</strong><span>Hypothese, Experiment, Protokoll – Rätsel gelöst!</span></a>
+  </div>
+
+  <div class="card or">
+    <h4>So arbeitest du mit dieser Seite</h4>
+    <ul class="task">
+      <li><span class="tag heft">✏️ Heft</span> Alles mit diesem Zeichen schreibst du in dein <b>Heft oder deine Mappe</b>.</li>
+      <li><span class="tag">💡 Hilfe</span> Kommst du nicht weiter? Öffne zuerst Hilfe 1, dann Hilfe 2. Die Lösung erst ganz zum Schluss!</li>
+      <li><span class="lvl">●○○</span> leicht · <span class="lvl">●●○</span> mittel · <span class="lvl">●●●</span> knifflig – du darfst wählen.</li>
+      <li>🎮 Für Mini-Spiele bekommst du <b>XP-Punkte</b>. Die Punkte bleiben nur auf deinem Gerät und sind keine Note.</li>
+      <li>📘 Buch: <i>Chemie heute 1</i>, Seiten 10–25.</li>
+    </ul>
+  </div>
+
+  <!-- ================= MISSION 1 ================= -->
+  <section class="mission" id="m1" style="--c:var(--rot)">
+    <div class="mhead"><div class="mnum">1</div><div><h2>Was ist Chemie?</h2><p>Doppelstunde 1 · Buch S. 10–13</p></div></div>
+    <details class="ziele"><summary>🎯 Das kannst du am Ende dieser Mission</summary>
+      <ul><li>Ich kann beschreiben, womit sich die Naturwissenschaft Chemie beschäftigt.</li>
+      <li>Ich kann die Begriffe <b>Stoff</b> und <b>Körper</b> unterscheiden und Beispiele nennen.</li>
+      <li>Ich kann ein Phänomen genau beobachten und beschreiben.</li></ul></details>
+
+    <div class="phase">Check-in · Was denkst du?</div>
+    <div class="card">
+      <p>Entscheide ehrlich und ganz allein. Hier gibt es kein Richtig oder Falsch. In Mission 4 schauen wir uns deine Antworten noch einmal an.</p>
+      <div id="checkin"></div>
+    </div>
+
+    <div class="phase">Einstieg · Der Zaubertrank</div>
+    <div class="card">
+      <span class="tag exp">🔬 Vorführung durch die Lehrkraft</span>
+      <p>Deine Lehrerin oder dein Lehrer gießt eine violette Flüssigkeit in fünf Gläser, die leer aussehen. Was passiert?</p>
+      <ol class="task">
+        <li><span class="tag heft">✏️ Heft</span> Überschrift: <b>„Das Zaubertrank-Rätsel“</b>. Zeichne die fünf Gläser und male die Farben aus.</li>
+        <li>Beschreibe genau, was du <b>siehst</b>. Nur beobachten – noch nicht erklären! <span class="lvl">●○○</span></li>
+        <li>Was glaubst du: Wie funktioniert der Trick? Schreibe deine Idee auf und setze ein Fragezeichen dahinter. <span class="lvl">●●○</span></li>
+      </ol>
+      <div class="say"><b>Formulierungshilfe:</b> „Ich beobachte, dass sich die Flüssigkeit im ersten Glas … färbt.“ · „Ich vermute, dass in den Gläsern …“</div>
+      <details class="help"><summary>Hilfe 1: Worauf soll ich achten?</summary><div>Achte auf die Farbe vorher und nachher, auf die Reihenfolge der Gläser und darauf, ob die Gläser wirklich ganz leer waren.</div></details>
+      <p style="margin-top:12px">🔒 <b>Das Rätsel wird in Mission 4 gelöst.</b> Bis dahin bist du Forscherin oder Forscher.</p>
+    </div>
+
+    <div class="phase">Erarbeitung · Placemat „Was ist Chemie?“</div>
+    <div class="card">
+      <span class="tag koop">👥 4er-Gruppe · Placemat</span>
+      <ol class="task">
+        <li><b>Allein (5 Min.):</b> Schreibe in dein Feld, was dir zu „Chemie“ einfällt: Wo begegnet dir Chemie? Was findest du gut, was macht dir Sorgen?</li>
+        <li><b>Drehen und lesen (5 Min.):</b> Dreht das Blatt. Lest die Felder der anderen. Hakt ab, was ihr auch so seht.</li>
+        <li><b>Einigen (10 Min.):</b> Schreibt in die Mitte eine gemeinsame Antwort auf die Frage „Was ist Chemie?“.</li>
+        <li><b>Präsentieren:</b> Stellt eure Antwort der Klasse vor.</li>
+        <li><span class="star tag">⭐ Wahlaufgabe</span> Lies S. 12–13 gründlich. Welches <b>neue</b> Wissen über Chemie hast du jetzt? <span class="tag heft">✏️ Heft</span> 5 Stichpunkte.</li>
+      </ol>
+      <details class="help"><summary>Hilfe 1: Mir fällt nichts ein</summary><div>Denke an die Küche (Kochen, Backen), das Badezimmer (Shampoo, Zahnpasta), das Smartphone, Medikamente, Feuerwerk, Rost am Fahrrad.</div></details>
+      <details class="help"><summary>Hilfe 2: Satzanfänge für die Mitte</summary><div>„Chemie ist eine Naturwissenschaft, die sich mit … beschäftigt.“ · „Chemikerinnen und Chemiker untersuchen, wie … und verändern …“</div></details>
+      <details class="help sol"><summary>Mögliche Lösung</summary><div><b>Chemie ist die Naturwissenschaft von den Stoffen.</b> Sie untersucht die Eigenschaften von Stoffen und wie Stoffe verändert werden können. Dabei entstehen manchmal ganz neue Stoffe. Chemie gibt es überall: beim Kochen, im Shampoo, im Smartphone, bei Medikamenten.</div></details>
+    </div>
+
+    <div class="game">
+      <h4>🎮 Chemie oder keine Chemie? <span class="pill">+10 XP</span></h4>
+      <p>Tippe zuerst auf eine Karte, dann auf das passende Feld. Bei fast allem hat Chemie etwas zu sagen – aber nicht immer geht es um Stoffe.</p>
+      <div id="g-chemie"></div>
+    </div>
+
+    <div class="phase">Erarbeitung · Stoffe und Körper</div>
+    <div class="grid2">
+      <div class="card">
+        <h4>Ein Zuckerwürfel ist kein Stoff!?</h4>
+        <p>Zucker gibt es als Puder, als Würfel, als Kristall oder als großen Kegel. Die Form ist immer anders – das <b>Material</b> ist immer gleich: Zucker.</p>
+        <ul class="task">
+          <li>Einen Gegenstand mit Form und Masse nennt man in der Chemie <b>Körper</b>: der Zuckerwürfel, der Nagel, der Luftballon. Auch eine Portion Wasser im Glas ist ein Körper.</li>
+          <li>Das Material, aus dem ein Körper besteht, nennt man <b>Stoff</b>: Zucker, Eisen, Gummi, Wasser.</li>
+          <li>Woran man einen Stoff erkennt, nennt man <b>Stoffeigenschaften</b>: z. B. Geschmack, Löslichkeit in Wasser, Farbe, Geruch.</li>
+        </ul>
+        <p style="font-size:15px;color:var(--muted)">Basiskonzept: Struktur der Materie</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 320 210" role="img" aria-label="Ein Würfel, ein Kegel und Puder aus Zucker: drei Körper, ein Stoff">
+          <rect width="320" height="210" rx="16" fill="#fff6f0"/>
+          <g transform="translate(40,70)"><path d="M0 30 L30 15 L60 30 L60 75 L30 90 L0 75Z" fill="#fff" stroke="#c9bfb4" stroke-width="2"/><path d="M0 30 L30 45 L60 30 M30 45 V90" fill="none" stroke="#c9bfb4" stroke-width="2"/></g>
+          <g transform="translate(135,50)"><path d="M25 0 L50 110 L0 110Z" fill="#fff" stroke="#c9bfb4" stroke-width="2"/><ellipse cx="25" cy="110" rx="25" ry="6" fill="#f2ece5" stroke="#c9bfb4" stroke-width="2"/></g>
+          <g transform="translate(215,120)"><ellipse cx="35" cy="40" rx="40" ry="10" fill="#f2ece5"/><path d="M0 40 Q35 -5 70 40Z" fill="#fff" stroke="#c9bfb4" stroke-width="2"/></g>
+          <g font-family="system-ui" font-size="13" font-weight="700" fill="#5f5b6b" text-anchor="middle"><text x="70" y="182">Würfel</text><text x="160" y="182">Kegel</text><text x="250" y="182">Puder</text></g>
+          <text x="160" y="30" text-anchor="middle" font-family="system-ui" font-size="15" font-weight="800" fill="#e8582a">3 Körper – 1 Stoff: Zucker</text>
+        </svg>
+        <div class="say"><b>Merksatz fürs Heft:</b> Körper sind Gegenstände mit Form und Masse. Stoffe sind die Materialien, aus denen Körper bestehen.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="tag heft">✏️ Heft</span> <b>Aufgaben Buch S. 13, Material A</b>
+      <ol class="task">
+        <li>Erkläre die Begriffe Stoff und Körper mit eigenen Worten. <span class="lvl">●○○</span></li>
+        <li>Nenne die abgebildeten Körper und die Stoffe, aus denen sie bestehen. <span class="lvl">●○○</span></li>
+        <li>„Einen Stoff erkennt man daran, dass man ihn anfassen oder in ein Gefäß füllen kann.“ Überprüfe die Aussage an Beispielen. <span class="lvl">●●○</span></li>
+        <li><span class="tag star">⭐ Wahl</span> Grete nennt als Stoffeigenschaften: Geruch, Farbe, Volumen, Brennbarkeit, Masse, Geschmack. Beurteile, ob alles richtig ist. <span class="lvl">●●●</span></li>
+      </ol>
+      <details class="help"><summary>Hilfe zu Aufgabe 3</summary><div>Denke an Luft oder an das Gas in einem Luftballon. Kann man das anfassen? Ist es trotzdem ein Stoff?</div></details>
+      <details class="help"><summary>Hilfe zu Aufgabe 4</summary><div>Frage dich bei jedem Begriff: Ändert er sich, wenn ich nur <b>mehr</b> oder <b>weniger</b> von dem Stoff nehme? Dann ist es eine Eigenschaft des Körpers, nicht des Stoffes.</div></details>
+      <details class="help sol"><summary>Lösung zu Aufgabe 3 und 4</summary><div><b>3:</b> Die Aussage stimmt nicht ganz. Gase wie Luft kann man nicht anfassen, sie sind aber trotzdem Stoffe. <br><b>4:</b> Geruch, Farbe, Brennbarkeit und Geschmack sind Stoffeigenschaften. Volumen und Masse hängen von der Portion ab – sie gehören zum Körper. Achtung: Im Labor wird nie probiert!</div></details>
+    </div>
+
+    <div class="game">
+      <h4>🎮 Stoff-Detektiv: Was gehört zusammen? <span class="pill">+10 XP</span></h4>
+      <p>Ordne jedem Körper den Stoff zu, aus dem er besteht.</p>
+      <div id="g-stoffe"></div>
+    </div>
+
+    <div class="phase">Rückblick</div>
+    <div class="card">
+      <p>🔁 <b>Blitzlicht:</b> Nenne deinem Nachbarn einen Körper aus deinem Federmäppchen und den Stoff, aus dem er besteht. Tauscht dann.</p>
+      <p>🤔 <b>Nachdenken:</b> Hat sich deine Idee zum Zaubertrank verändert? Notiere sie neu, falls ja.</p>
+    </div>
+    <div class="badge" id="badge1"><span class="big">🏅</span><span>Badge „Stoff-Detektiv“ freigeschaltet!</span></div>
+  </section>
+
+  <!-- ================= MISSION 2 ================= -->
+  <section class="mission" id="m2" style="--c:var(--vio)">
+    <div class="mhead"><div class="mnum">2</div><div><h2>Sicher im Labor</h2><p>Doppelstunde 2 · Buch S. 14–21</p></div></div>
+    <details class="ziele"><summary>🎯 Das kannst du am Ende dieser Mission</summary>
+      <ul><li>Ich kenne die wichtigsten Regeln im Chemieraum und kann sie begründen.</li>
+      <li>Ich kann die neun Gefahren-Piktogramme erkennen und ihre Bedeutung nennen.</li>
+      <li>Ich kann ein Gefahrstoff-Etikett lesen (Signalwort, H-Sätze, P-Sätze).</li>
+      <li>Ich weiß, wie Stoffe nach einem Versuch richtig entsorgt werden.</li></ul></details>
+
+    <div class="phase">Einstieg · Was läuft hier schief?</div>
+    <div class="game">
+      <h4>🎮 Erlaubt oder verboten im Chemieraum? <span class="pill">+10 XP</span></h4>
+      <p>Lies die Situationen und sortiere sie. Überlege bei jeder Karte: Warum?</p>
+      <div id="g-labor"></div>
+    </div>
+
+    <div class="card">
+      <span class="tag heft">✏️ Heft</span> <b>Buch S. 16–17 · „Ordnung muss sein“</b>
+      <ol class="task">
+        <li>Lies den Text. Schreibe eine <b>Laborordnung</b> mit mindestens 8 Regeln. Die erste Regel lautet: „Im Chemieraum wird nicht gegessen oder getrunken.“ <span class="lvl">●○○</span></li>
+        <li>Gib alle Sicherheitseinrichtungen in eurem Chemieraum an. Sucht sie gemeinsam im Raum: Not-Aus-Schalter, Feuerlöscher, Augendusche, Löschdecke, Verbandskasten, Abzug, Fluchtweg. <span class="lvl">●○○</span></li>
+        <li>Nenne zwei Maßnahmen zum Schutz der eigenen Gesundheit. Begründe sie. <span class="lvl">●●○</span></li>
+        <li><span class="tag koop">👥 Gruppe</span> Erstellt ein kurzes Rollenspiel zu einem falschen Verhalten im Labor. Die Klasse findet den Fehler und das richtige Verhalten. <span class="lvl">●●●</span></li>
+      </ol>
+      <details class="help"><summary>Hilfe 1: Stichworte für die Laborordnung</summary><div>Essen/Trinken · Schutzbrille · lange Haare · Taschen · Versuchsanleitung · Geschmacksprobe · Geruchsprobe · Aufräumen · Entsorgen · Schäden melden · Hände waschen</div></details>
+      <details class="help sol"><summary>Lösung: Beispiel-Laborordnung</summary><div><ol>
+        <li>Im Chemieraum wird nicht gegessen oder getrunken.</li><li>Taschen und Jacken gehören nicht an den Arbeitsplatz.</li><li>Beim Experimentieren trage ich eine Schutzbrille.</li><li>Lange Haare werden zusammengebunden.</li><li>Ich lese die Versuchsanleitung vor dem Versuch genau. Bei Fragen frage ich die Lehrkraft.</li><li>Ich mache nie eine Geschmacksprobe. Geruchsproben nur nach Erlaubnis und durch Zufächeln.</li><li>Ich renne nicht im Chemieraum.</li><li>Schäden und Unfälle melde ich sofort.</li><li>Reste entsorge ich so, wie es die Lehrkraft sagt.</li><li>Nach dem Versuch reinige ich meinen Platz und wasche meine Hände.</li></ol></div></details>
+    </div>
+
+    <div class="phase">Erarbeitung · Gefahren-Piktogramme</div>
+    <div class="card">
+      <p>Gefährliche Stoffe tragen ein rotes Karo mit einem Zeichen. Weltweit gelten die gleichen <b>neun GHS-Piktogramme</b> (GHS = weltweit einheitliches System). Tippe auf eine Karte, um sie umzudrehen.</p>
+      <div class="ghsgrid" id="ghsgrid"></div>
+      <p style="font-size:14px;color:var(--muted);margin-top:10px">Vereinfachte Zeichnungen. Die Originalpiktogramme findest du im Buch auf S. 19 und auf jeder Verpackung.</p>
+    </div>
+
+    <div class="game">
+      <h4>🎮 Piktogramm-Memory <span class="pill">+15 XP</span></h4>
+      <p>Finde immer Piktogramm und Bedeutung. <span id="memInfo" class="qcount"></span></p>
+      <div class="mem" id="mem"></div>
+      <div class="gmsg" id="memMsg"></div>
+    </div>
+
+    <div class="card">
+      <h4>Etikett-Detektiv: Waschbenzin</h4>
+      <div class="etikett" id="etikett"></div>
+      <p style="margin-top:12px"><b>Signalwort:</b> „Gefahr“ (sehr gefährlich) oder „Achtung“ (weniger gefährlich). <b>H-Sätze</b> (H = hazard, Gefahr) sagen, welche Gefahr droht. <b>P-Sätze</b> (P = precaution, Vorsicht) sagen, wie man sich schützt.</p>
+    </div>
+    <div class="game">
+      <h4>🎮 Etikett-Quiz <span class="pill">+10 XP</span></h4>
+      <div id="q-etikett"></div>
+    </div>
+
+    <div class="ki">
+      <h4>🤖 KI-Check: Kann man dem Chatbot glauben?</h4>
+      <p>Lina fragt einen KI-Chatbot: <i>„Darf ich im Chemieraum ein bisschen Kochsalz probieren? Das ist doch nur Salz.“</i> Der Chatbot antwortet: <i>„Ja, Kochsalz ist ungefährlich. Eine kleine Menge kannst du ruhig probieren.“</i></p>
+      <ol class="task">
+        <li>Beurteile die Antwort mithilfe des Buchs (S. 17, „Umgang mit Chemikalien“). <span class="lvl">●●○</span></li>
+        <li>Formuliere eine Regel: Wann sollte man KI bei Sicherheitsfragen nicht einfach glauben? <span class="lvl">●●●</span></li>
+      </ol>
+      <details class="help sol"><summary>Lösung</summary><div>Die Antwort ist gefährlich. Im Chemieraum macht man <b>nie</b> eine Geschmacksprobe: Das Etikett könnte vertauscht sein, oder das Salz ist mit einem giftigen Stoff verunreinigt. Ein Chatbot kennt deinen Chemieraum nicht und kann sich irren. Bei Sicherheitsfragen gilt: <b>Etikett lesen und die Lehrkraft fragen.</b></div></details>
+    </div>
+
+    <div class="phase">Erarbeitung · Stoffe richtig entsorgen</div>
+    <div class="card">
+      <span class="tag koop">👥 Partnerarbeit, dann Austausch</span>
+      <p>Lies den Text auf S. 14–15 sorgfältig.</p>
+      <ul class="task">
+        <li><b>Fensterseite:</b> Material B, Aufgaben 1–3 (Abfälle richtig entsorgen)</li>
+        <li><b>Türseite:</b> Material C, Aufgaben 1–3 (Kunststoffabfälle)</li>
+        <li>Danach erklärt ihr euch gegenseitig eure Ergebnisse. <span class="tag heft">✏️ Heft</span></li>
+      </ul>
+      <details class="help"><summary>Hilfe: Fachbegriffe</summary><div><b>Rohstoffe</b> nimmt man der Natur (Erdöl, Erz, Sand). <b>Recycling</b> heißt: Sortierte Abfälle werden wieder zu neuen Stoffen verarbeitet. Abfälle, aus denen man so etwas gewinnt, heißen <b>Wertstoffe</b>. Die Zahlen im Recyclingdreieck verraten die Kunststoffsorte (z. B. 1 = PET, 5 = PP).</div></details>
+      <div class="say"><b>Nachhaltigkeit – deine Meinung:</b> Am Strand liegt viel Plastikmüll. Wer ist verantwortlich – Hersteller, Staat oder jeder Einzelne? Begründe deine Meinung in 3 Sätzen.</div>
+    </div>
+
+    <div class="game">
+      <h4>🎮 Wohin damit nach dem Versuch? <span class="pill">+10 XP</span></h4>
+      <p>Die Entsorgungssymbole in einer Versuchsanleitung sagen dir, wohin die Reste kommen.</p>
+      <div id="g-entsorgung"></div>
+    </div>
+
+    <div class="phase">Rückblick</div>
+    <div class="card"><p>🔁 Zeichne aus dem Gedächtnis drei Piktogramme in dein Heft und schreibe die Bedeutung daneben. Kontrolliere mit dem Buch S. 19.</p></div>
+    <div class="badge" id="badge2"><span class="big">🛡️</span><span>Badge „Sicherheits-Profi“ freigeschaltet!</span></div>
+  </section>
+
+  <!-- ================= MISSION 3 ================= -->
+  <section class="mission" id="m3" style="--c:var(--blau)">
+    <div class="mhead"><div class="mnum">3</div><div><h2>Gasbrenner-Führerschein</h2><p>Doppelstunde 3 · Schülerversuch</p></div></div>
+    <details class="ziele"><summary>🎯 Das kannst du am Ende dieser Mission</summary>
+      <ul><li>Ich kann die Teile des Gasbrenners benennen und ihre Aufgabe erklären.</li>
+      <li>Ich kann den Gasbrenner sicher entzünden, einstellen und ausschalten.</li>
+      <li>Ich kann leuchtende, nichtleuchtende und rauschende Flamme unterscheiden.</li>
+      <li>Ich kann Vermutung und Beobachtung auseinanderhalten.</li></ul></details>
+
+    <div class="phase">Einstieg · Welche Flamme ist am heißesten?</div>
+    <div class="card">
+      <p>Eine Kerzenflamme ist gelb. Die Flamme am Gasherd ist blau. <b>Welche ist heißer?</b> Und wo genau ist eine Flamme am heißesten – unten, in der Mitte oder an der Spitze?</p>
+      <p><span class="tag heft">✏️ Heft</span> Schreibe deine <b>Vermutung</b> auf, bevor du weiterliest: „Ich vermute, dass die Flamme ___ am heißesten ist, weil …“</p>
+    </div>
+
+    <div class="phase">Erarbeitung · Aufbau des Gasbrenners</div>
+    <div class="grid2">
+      <div class="card">
+        <svg viewBox="0 0 300 330" role="img" aria-label="Beschrifteter Gasbrenner: Brennerrohr, Luftzufuhr, Gasregulierung, Brennerfuß, Gasschlauch">
+          <rect width="300" height="330" rx="16" fill="#f4f7fb"/>
+          <rect x="128" y="70" width="28" height="170" rx="4" fill="#a9b4c2" stroke="#5b6675" stroke-width="2"/>
+          <rect x="120" y="185" width="44" height="26" rx="6" fill="#7d8899" stroke="#5b6675" stroke-width="2"/>
+          <rect x="128" y="192" width="8" height="12" fill="#2b2f36"/><rect x="148" y="192" width="8" height="12" fill="#2b2f36"/>
+          <ellipse cx="142" cy="285" rx="70" ry="16" fill="#5b6675"/><rect x="72" y="270" width="140" height="16" fill="#7d8899"/><ellipse cx="142" cy="270" rx="70" ry="14" fill="#a9b4c2"/>
+          <rect x="132" y="240" width="20" height="30" fill="#7d8899"/>
+          <circle cx="142" cy="252" r="9" fill="#e8582a" stroke="#9b3a1a" stroke-width="2"/>
+          <path d="M212 278 C250 278 260 300 290 300" stroke="#e8b400" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <g font-family="system-ui" font-size="13" font-weight="700" fill="#1d1b26">
+            <line x1="156" y1="100" x2="200" y2="85" stroke="#1d1b26"/><text x="203" y="89">Brennerrohr</text>
+            <line x1="164" y1="198" x2="205" y2="180" stroke="#1d1b26"/><text x="208" y="178">Luftzufuhr</text><text x="208" y="193" font-weight="400" font-size="12">(Luftregulierung)</text>
+            <line x1="133" y1="252" x2="70" y2="232" stroke="#1d1b26"/><text x="8" y="228">Gasregulierung</text>
+            <line x1="90" y1="282" x2="40" y2="310" stroke="#1d1b26"/><text x="8" y="324">Brennerfuß</text>
+            <text x="222" y="322">Gasschlauch</text>
+            <text x="102" y="58">Flamme hier oben</text>
+          </g>
+        </svg>
+      </div>
+      <div class="card">
+        <h4>So funktioniert er</h4>
+        <ul class="task">
+          <li>Unten strömt <b>Erdgas</b> durch den Schlauch in den Brenner. Mit der <b>Gasregulierung</b> stellst du ein, wie viel Gas kommt.</li>
+          <li>Durch die <b>Luftzufuhr</b> wird Luft angesaugt. Luft enthält Sauerstoff. Gas und Luft mischen sich im Brennerrohr.</li>
+          <li><b>Wenig Luft:</b> leuchtend gelbe, ruhige Flamme. Sie rußt.</li>
+          <li><b>Viel Luft:</b> blaue, rauschende Flamme mit einem hellblauen inneren Kegel. Sie ist viel heißer.</li>
+        </ul>
+        <p>Die gelbe Flamme ist gut sichtbar. Deshalb lässt man sie brennen, wenn man gerade nicht erhitzt: „<b>Parkflamme</b>“.</p>
+      </div>
+    </div>
+
+    <div class="game">
+      <h4>🎮 Gasbrenner-Simulator <span class="pill">+15 XP</span></h4>
+      <p>Probiere den Brenner hier gefahrlos aus – auch, wenn ihr heute keinen Chemieraum habt. Achte auf die Reihenfolge! Mit dem <b>Magnesiastäbchen</b> kannst du testen, wo die Flamme am heißesten ist.</p>
+      <div class="sim">
+        <div class="simbox"><svg id="burner" viewBox="0 0 240 360" role="img" aria-label="Simulierter Gasbrenner mit Flamme"></svg></div>
+        <div class="ctrl">
+          <div class="row">
+            <button class="btn small" id="bMatch">🔥 Streichholz anzünden</button>
+            <button class="btn small ghost" id="bReset">↺ Neu</button>
+          </div>
+          <label>Gashahn / Gasregulierung <input type="range" id="gas" min="0" max="100" value="0" aria-describedby="status"></label>
+          <label>Luftzufuhr <input type="range" id="air" min="0" max="100" value="0"></label>
+          <label>Magnesiastäbchen: Höhe in der Flamme <input type="range" id="stick" min="0" max="100" value="0"></label>
+          <div class="status" id="status" aria-live="polite">Brenner ist aus. Was machst du zuerst?</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="game">
+      <h4>🎮 Die richtige Reihenfolge <span class="pill">+10 XP</span></h4>
+      <p>Tippe die Schritte zum Entzünden in der richtigen Reihenfolge an.</p>
+      <ul class="order" id="order"></ul>
+      <div class="gmsg" id="orderMsg"></div>
+    </div>
+
+    <div class="card or">
+      <h4>🛑 Ausschalten – so geht's</h4>
+      <ol class="task"><li>Luftzufuhr schließen (gelbe, sichtbare Flamme).</li><li>Gashahn am Tisch schließen. Die Flamme erlischt.</li><li>Brenner abkühlen lassen, nicht am Rohr anfassen!</li></ol>
+      <p><b>Notfall:</b> Gashahn zu. Bei Gasgeruch: Fenster auf, kein Feuer, Lehrkraft holen.</p>
+    </div>
+
+    <div class="phase">Experimente · Euer Führerschein</div>
+    <div class="prakt">
+      <header><span>PRAKTIKUM V1 · Den Gasbrenner entzünden und einstellen</span><span>👥 2er-Team · 15 Min.</span></header>
+      <div>
+        <div class="icons"><span class="icon" id="ic-brille"></span><span class="icon" id="ic-haare"></span><span class="icon" id="ic-flamm"></span></div>
+        <p><b>Materialien:</b> Gasbrenner mit Sicherheitsschlauch, feuerfeste Unterlage, Streichhölzer, Schutzbrille</p>
+        <ol class="task">
+          <li>Entzündet den Brenner nach der Reihenfolge oben. Eine Person bedient, die andere prüft mit der Checkliste.</li>
+          <li>Stellt nacheinander die leuchtende, die nichtleuchtende und die rauschende Flamme ein.</li>
+          <li>Schaltet den Brenner richtig aus. Dann tauscht ihr die Rollen.</li>
+        </ol>
+        <p><span class="tag heft">✏️ Heft</span> Zeichne die drei Flammen nebeneinander und beschrifte sie (Farbe, Geräusch, Luftzufuhr).</p>
+        <details class="help"><summary>Checkliste für die prüfende Person</summary><div>☐ Schutzbrille auf, Haare zusammen · ☐ Brenner steht auf der Unterlage, Schlauch ohne Risse · ☐ Luftzufuhr geschlossen · ☐ Streichholz brennt, <b>bevor</b> der Gashahn geöffnet wird · ☐ Flamme von der Seite entzündet · ☐ Gas und Luft geregelt · ☐ Ausschalten: erst Luft, dann Gas zu</div></details>
+      </div>
+    </div>
+
+    <div class="prakt">
+      <header><span>PRAKTIKUM V2 · Wo ist die Flamme am heißesten?</span><span>👥 2er-Team · 15 Min.</span></header>
+      <div>
+        <div class="icons"><span class="icon" id="ic-brille2"></span><span class="icon" id="ic-haare2"></span></div>
+        <p><b>Materialien:</b> Gasbrenner, Magnesiastäbchen, Tiegelzange</p>
+        <ol class="task">
+          <li><b>Vorher:</b> Schreibe deine Vermutung auf: An welcher Stelle der rauschenden Flamme glüht das Stäbchen am hellsten?</li>
+          <li>Stelle die rauschende Flamme ein. Halte das Magnesiastäbchen mit der Tiegelzange <b>waagerecht</b> durch die Flamme: zuerst ganz unten, dann in der Mitte, dann oben.</li>
+          <li>Notiere deine <b>Beobachtungen</b> in einer Tabelle: Höhe | Was glüht? | Wie hell?</li>
+          <li>Vergleiche Vermutung und Beobachtung. Hattest du recht?</li>
+        </ol>
+        <details class="help"><summary>Hilfe 1: Tabelle</summary><div><table><tr><th>Höhe</th><th>Beobachtung</th></tr><tr><td>unten (im inneren Kegel)</td><td></td></tr><tr><td>Spitze des inneren Kegels</td><td></td></tr><tr><td>oben (äußere Flamme)</td><td></td></tr></table></div></details>
+        <details class="help sol"><summary>Lösung</summary><div>Unten im inneren Kegel glüht das Stäbchen nur an <b>zwei Stellen</b> am Rand, in der Mitte bleibt es dunkel: Dort ist unverbranntes Gas, es ist relativ kühl (ca. 300 °C). Am hellsten glüht es <b>knapp über der Spitze des inneren blauen Kegels</b> – hier ist die Flamme am heißesten (ca. 1500 °C). Weiter oben glüht es schwächer.</div></details>
+      </div>
+    </div>
+
+    <div class="prakt">
+      <header><span>⭐ BONUS V3 · Flammen in Farbe</span><span>👥 2er-Team · 15 Min.</span></header>
+      <div>
+        <div class="icons"><span class="icon" id="ic-brille3"></span><span class="icon" id="ic-ausruf"></span></div>
+        <p><b>Materialien:</b> Gasbrenner, Magnesiastäbchen, Tiegelzange, Wasser im Becherglas, Salzproben, die eure Lehrkraft ausgibt (z. B. Kochsalz, Kaliumchlorid, Calciumchlorid)</p>
+        <ol class="task">
+          <li>Glühe das Magnesiastäbchen in der rauschenden Flamme aus, bis die Flamme nicht mehr gefärbt ist.</li>
+          <li>Tauche das Stäbchen kurz in Wasser und dann in eine Salzprobe.</li>
+          <li>Halte die Spitze in den Rand der Flamme. Notiere die Farbe.</li>
+          <li>Stäbchen ausglühen, nächstes Salz. Nie zwei Salze an einem Stäbchen!</li>
+        </ol>
+        <p>Probiere es auch im Simulator unten aus. Manche Salze sind zu gefährlich für den Schülerversuch – die zeigt euch die Lehrkraft.</p>
+      </div>
+    </div>
+
+    <div class="game">
+      <h4>🎮 Feuerwerks-Labor <span class="pill">+5 XP</span></h4>
+      <p>Feuerwerk leuchtet bunt, weil Salze in der Flamme Farben erzeugen. Wähle ein Salz:</p>
+      <div class="sim">
+        <div class="simbox"><svg id="fcolor" viewBox="0 0 240 280" role="img" aria-label="Flamme mit Salzfärbung"></svg></div>
+        <div class="ctrl"><div class="salts" id="salts"></div><div class="status" id="fstatus">Noch kein Salz am Stäbchen.</div></div>
+      </div>
+    </div>
+
+    <div class="phase">Rückblick</div>
+    <div class="card">
+      <p>🔁 <b>Überprüfe deine Vermutung vom Anfang.</b> Schreibe einen Satz: „Meine Vermutung war …, beobachtet habe ich …, also …“</p>
+      <div class="say"><b>Unterschied:</b> Eine <b>Vermutung</b> ist eine Idee, die man vorher hat. Eine <b>Beobachtung</b> ist das, was man wirklich sieht, hört oder riecht.</div>
+    </div>
+    <div class="badge" id="badge3"><span class="big">🔥</span><span>Gasbrenner-Führerschein bestanden!</span></div>
+  </section>
+
+  <!-- ================= MISSION 4 ================= -->
+  <section class="mission" id="m4" style="--c:var(--gruen)">
+    <div class="mhead"><div class="mnum">4</div><div><h2>Wie Forscher denken</h2><p>Doppelstunde 4 · Buch S. 22–25</p></div></div>
+    <details class="ziele"><summary>🎯 Das kannst du am Ende dieser Mission</summary>
+      <ul><li>Ich kann Beobachtung, Vermutung und Hypothese unterscheiden.</li>
+      <li>Ich kann eine Hypothese mit einem Experiment überprüfen.</li>
+      <li>Ich kann ein Versuchsprotokoll nach Schema schreiben.</li>
+      <li>Ich kann das Zaubertrank-Rätsel erklären.</li></ul></details>
+
+    <div class="phase">Einstieg · Zaubermaler</div>
+    <div class="card">
+      <p>Lewin malt auf seiner Geburtstagsparty mit Filzstiften. Mit einem <b>Zauberstift</b> ändern sich die Farben. Elsa beobachtet: Mit einem <b>Tintenkiller</b> passiert das auch! Steckt in beiden Stiften der gleiche Stoff?</p>
+      <p>So arbeiten Naturwissenschaftlerinnen und Naturwissenschaftler:</p>
+      <svg viewBox="0 0 900 120" role="img" aria-label="Der Forschungskreislauf: Beobachtung, Frage, Hypothese, Experiment, Auswertung">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#5f5b6b"/></marker></defs>
+        <g font-family="system-ui" font-weight="700" font-size="16" text-anchor="middle">
+          <rect x="5" y="30" width="150" height="56" rx="16" fill="#fde3e6"/><text x="80" y="64" fill="#a4182b">👀 Beobachtung</text>
+          <rect x="190" y="30" width="150" height="56" rx="16" fill="#f1e5f8"/><text x="265" y="64" fill="#6a2f8c">❓ Frage</text>
+          <rect x="375" y="30" width="150" height="56" rx="16" fill="#e3edfd"/><text x="450" y="64" fill="#1f56ad">💭 Hypothese</text>
+          <rect x="560" y="30" width="150" height="56" rx="16" fill="#e0f5f4"/><text x="635" y="64" fill="#0b7d6b">🧪 Experiment</text>
+          <rect x="745" y="30" width="150" height="56" rx="16" fill="#e5f5e9"/><text x="820" y="64" fill="#1f7a40">📊 Auswertung</text>
+          <path d="M155 58 H185 M340 58 H370 M525 58 H555 M710 58 H740" stroke="#5f5b6b" stroke-width="3" marker-end="url(#ar)"/>
+          <path d="M820 88 Q820 115 450 115 Q450 115 450 90" stroke="#5f5b6b" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+          <text x="640" y="110" font-size="12" font-weight="600" fill="#5f5b6b">Hypothese widerlegt? Neue Hypothese!</text>
+        </g>
+      </svg>
+      <div class="say"><b>Hypothese</b> = eine <b>begründete</b> Vermutung, die man mit einem Experiment überprüfen kann. Beispiel: „Im Tintenkiller ist der gleiche Inhaltsstoff wie im Zauberstift, weil beide die Farben gleich verändern.“</div>
+    </div>
+
+    <div class="game">
+      <h4>🎮 Beobachtung, Vermutung oder Hypothese? <span class="pill">+10 XP</span></h4>
+      <div id="g-hypo"></div>
+    </div>
+
+    <div class="phase">Experiment · Rotkohl oder Blaukraut?</div>
+    <div class="card">
+      <p>Kocht man Rotkohl in Wasser, ist er blau-violett. Mit Apfelstückchen zubereitet, wird er rötlich. Im Rotkohl steckt ein natürlicher <b>Farbstoff</b> – ähnlich wie in den Zaubermalern.</p>
+    </div>
+    <div class="prakt">
+      <header><span>PRAKTIKUM · Rotkohl oder Blaukraut? (Buch S. 24, B)</span><span>👥 2er-/3er-Team · 30 Min.</span></header>
+      <div>
+        <div class="icons"><span class="icon" id="ic-brille4"></span><span class="icon" id="ic-ausruf2"></span><span class="icon" id="ic-waschb"></span></div>
+        <p><b>Materialien:</b> Bechergläser (50 ml), Pipetten, Rotkohlsaft; saure Lebensmittel: Essig, Zitronensaft; alkalische Lebensmittel: Natron, Soda (GHS07 · Achtung)</p>
+        <ol class="task">
+          <li>Stellt für jedes Lebensmittel eine <b>Hypothese</b> über die Farbänderung auf. <span class="tag heft">✏️ Heft</span></li>
+          <li>Plant einen Versuch, mit dem ihr die Hypothesen überprüfen könnt. Tipp: Ein Glas nur mit Rotkohlsaft dient zum Vergleich.</li>
+          <li>Zeigt euren Plan der Lehrkraft, dann führt ihn durch.</li>
+          <li>Schreibt ein <b>Protokoll</b> (siehe unten). <span class="lvl">●●○</span></li>
+        </ol>
+        <details class="help"><summary>Hilfe 1: Wie plane ich den Versuch?</summary><div>Fülle in jedes Becherglas gleich viel Rotkohlsaft (ca. 3 ml mit der Pipette). Gib in jedes Glas ein anderes Lebensmittel (Feststoffe: eine Spatelspitze). Ein Glas bekommt nur Wasser – das ist dein Vergleich.</div></details>
+        <details class="help"><summary>Hilfe 2: Warum ein Vergleichsglas?</summary><div>Nur wenn du weißt, wie der Rotkohlsaft ohne Zusatz aussieht, kannst du sicher sagen, dass sich die Farbe verändert hat.</div></details>
+        <p style="margin-top:10px"><b>Kein Chemieraum?</b> Nutzt das virtuelle Labor:</p>
+      </div>
+    </div>
+
+    <div class="game">
+      <h4>🎮 Virtuelles Rotkohl-Labor <span class="pill">+10 XP</span></h4>
+      <p>Tippe auf ein Lebensmittel. Es wird zum Rotkohlsaft gegeben. Teste alle!</p>
+      <div class="lab" id="lab"></div>
+      <div class="scale" aria-hidden="true"><span style="background:#d7263d"></span><span style="background:#e0559a"></span><span style="background:#7b3fa0"></span><span style="background:#2f6fd6"></span><span style="background:#109c9c"></span><span style="background:#2e9e4f"></span><span style="background:#e8b400"></span></div>
+      <div class="scalelab" style="color:#d9d4ea"><span>stark sauer</span><span>neutral</span><span>stark alkalisch</span></div>
+      <div class="gmsg" id="labMsg"></div>
+    </div>
+
+    <div class="card">
+      <h4>📝 Ein Protokoll schreiben (Buch S. 25)</h4>
+      <p>Ein Protokoll hat immer die gleichen Abschnitte – in der richtigen Reihenfolge. Bringe sie in Ordnung:</p>
+    </div>
+    <div class="game">
+      <h4>🎮 Protokoll-Baukasten <span class="pill">+10 XP</span></h4>
+      <ul class="order" id="proto"></ul>
+      <div class="gmsg" id="protoMsg"></div>
+    </div>
+
+    <div class="phase">Auflösung · Das Zaubertrank-Rätsel</div>
+    <div class="card or">
+      <p>Jetzt weißt du genug! <span class="tag heft">✏️ Heft</span> Erkläre das Zaubertrank-Rätsel aus Mission 1 mit deinem neuen Wissen. Was war wohl in den „leeren“ Gläsern? <span class="lvl">●●●</span></p>
+      <details class="help"><summary>Hilfe</summary><div>Die violette Flüssigkeit war … und die Gläser waren gar nicht ganz leer. Denke an das Rotkohl-Experiment!</div></details>
+      <details class="help sol"><summary>🔓 Das Geheimnis</summary><div>Die violette Flüssigkeit war <b>Rotkohlsaft</b>. In den Gläsern waren winzige, kaum sichtbare Mengen verschiedener Stoffe: Zitronensäure (→ rot), nichts bzw. Wasser (→ violett), Natron (→ blau), Soda (→ grün) und ein stark alkalischer Stoff (→ gelb). Der Farbstoff im Rotkohl zeigt an, ob eine Lösung <b>sauer</b> oder <b>alkalisch</b> ist. Kein Zauber – Chemie!</div></details>
+    </div>
+
+    <div class="phase">Check-out · Was hat sich verändert?</div>
+    <div class="card">
+      <p>Hier sind deine Antworten vom Anfang. Tippe auf „Auflösen“ und vergleiche.</p>
+      <div id="checkout"></div>
+      <p><button class="btn small" id="revealAll">🔍 Auflösen</button></p>
+    </div>
+
+    <div class="card">
+      <h4>Selbsteinschätzung: Wie sicher bist du?</h4>
+      <div class="tablewrap"><table id="raster"></table></div>
+      <p style="font-size:15px;color:var(--muted);margin-top:8px">Bei 😐: Schau dir die Mission noch einmal an oder frage dein Team.</p>
+    </div>
+
+    <div class="game">
+      <h4>🎮 Quiz-Show: Der große Rückblick <span class="pill">bis +20 XP</span></h4>
+      <p>Nur für dich – keine Note.</p>
+      <div id="q-final"></div>
+    </div>
+    <div class="badge" id="badge4"><span class="big">🔬</span><span>Badge „Junge Forscherin / Junger Forscher“ freigeschaltet!</span></div>
+  </section>
+
+  <!-- ================= GLOSSAR ================= -->
+  <section class="mission" id="glossar" style="--c:var(--or)">
+    <div class="mhead"><div class="mnum">📖</div><div><h2>Glossar</h2><p>Die wichtigsten Fachbegriffe</p></div></div>
+    <div class="gloss" id="gloss"></div>
+    <div class="card" style="margin-top:22px">
+      <h4>Quellen und weitere Infos</h4>
+      <ul class="task">
+        <li>Buch: <i>Chemie heute 1</i>, Westermann, S. 10–25 (BiBox)</li>
+        <li><a href="https://www.baua.de/EN/Topics/Chemicals-biological-agents/Hazardous-substances/Classification-and-labelling/Labelling-elements/Hazard-pictograms-and-signal-words" target="_blank" rel="noopener">BAuA: Gefahrenpiktogramme und Signalwörter</a> (Bundesanstalt für Arbeitsschutz)</li>
+        <li><a href="https://www.suva.ch/de-ch/download/factsheets/ghs-gefahrenpiktogramme---uebersicht-und-bedeutung/ghs-gefahrenpiktogramme---uebersicht-und-bedeutung--88353.d" target="_blank" rel="noopener">Suva: GHS-Gefahrenpiktogramme – Übersicht und Bedeutung</a></li>
+      </ul>
+      <p style="font-size:15px;color:var(--muted)">🧐 <b>Quellen-Check:</b> Wer hat diese Seiten geschrieben? Eine Behörde, eine Firma oder irgendwer? Warum kann man Behörden-Seiten bei Sicherheitsfragen eher vertrauen?</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Chemie-Start Jg. 7 · UV 7.1 Stoffe im Alltag · Kaiserin-Augusta-Schule Köln · Herr Hafner</p>
+  <p><a href="https://patrickha123.github.io/chemie-unterricht/impressum.html">Impressum</a> · <a href="https://patrickha123.github.io/chemie-unterricht/datenschutz.html">Datenschutz</a> · Diese Seite lädt keine externen Inhalte. XP werden nur lokal in deinem Browser gespeichert.</p>
+</footer>
+
+<script>
+(()=>{
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const store={get(k,d){try{const v=localStorage.getItem('chstart7-'+k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('chstart7-'+k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let done=store.get('done',{});
+function updXP(){$('#xp').textContent=Object.values(done).reduce((a,b)=>a+b,0);
+  const need={1:['chemie','stoffe'],2:['labor','mem','etikett','entsorgung'],3:['sim','order'],4:['hypo','lab','proto']};
+  for(const m in need){const ok=need[m].every(k=>done[k]!==undefined);
+    const b=$('#badge'+m); if(b) b.classList.toggle('show',ok);
+    const n=document.querySelector(`nav a[data-m="${m}"]`); if(n) n.classList.toggle('done',ok);}}
+function award(key,pts){if(done[key]===undefined||done[key]<pts){done[key]=pts;store.set('done',done)}updXP()}
+
+/* ---------- hero glasses ---------- */
+const gcol=['#d7263d','#7b3fa0','#2f6fd6','#2e9e4f','#e8b400'];
+$('#glasses').innerHTML=gcol.map((c,i)=>`<svg viewBox="0 0 60 100" aria-hidden="true"><path d="M8 10 L52 10 L48 92 Q48 96 44 96 L16 96 Q12 96 12 92Z" fill="rgba(255,255,255,.7)" stroke="#9aa3b5" stroke-width="2"/><path class="liq" id="liq${i}" d="M11 45 L49 45 L47.5 91 Q47.5 94 44 94 L16 94 Q12.5 94 12.5 91Z" fill="#7b3fa0" opacity="0"/><path d="M14 16 L16 88" stroke="#fff" stroke-width="3" opacity=".8"/></svg>`).join('');
+$('#pourBtn').onclick=()=>{gcol.forEach((c,i)=>{const l=$('#liq'+i);l.style.transition='none';l.setAttribute('fill','#7b3fa0');l.style.opacity=0;
+  setTimeout(()=>{l.style.transition='';l.style.opacity=1},50+i*350);setTimeout(()=>l.setAttribute('fill',c),700+i*350)})};
+
+/* ---------- check-in ---------- */
+const stm=[
+ ['Chemikalien sind immer giftig oder gefährlich.',false,'Nicht jeder Stoff ist gefährlich: Wasser, Zucker und Kochsalz sind auch Chemikalien. Gefährliche Stoffe erkennst du an den Piktogrammen.'],
+ ['Natürliche Stoffe wie Rotkohlsaft haben nichts mit Chemie zu tun.',false,'Alles besteht aus Stoffen – auch Natürliches. Der Rotkohlfarbstoff ist ein Stoff, mit dem man Chemie machen kann.'],
+ ['Ein Zuckerwürfel und Puderzucker sind derselbe Stoff.',true,'Richtig: verschiedene Körper (Formen), aber derselbe Stoff, nämlich Zucker.'],
+ ['Die gelbe Flamme ist die heißeste Flamme des Gasbrenners.',false,'Die blaue, rauschende Flamme ist viel heißer. Am heißesten ist es knapp über der Spitze des inneren Kegels.'],
+ ['Eine Vermutung und eine Beobachtung sind dasselbe.',false,'Eine Vermutung ist eine Idee vorher. Eine Beobachtung ist das, was man wirklich wahrnimmt.']];
+let ans=store.get('checkin',{});
+function stmRow(i,mode){const [t,ok,ex]=stm[i];return `<div class="stmt"><div>${esc(t)}${mode==='out'?`<div class="reveal ${ans[i]===(ok?'j':'n')?'ok':'no'}" id="rv${i}"><b>${ok?'Stimmt.':'Stimmt nicht.'}</b> ${esc(ex)}</div>`:''}</div>
+ <div class="seg" data-i="${i}">${[['j','stimmt'],['n','stimmt nicht'],['w','weiß nicht']].map(([k,l])=>`<button type="button" data-k="${k}" class="${ans[i]===k?'on':''}" aria-pressed="${ans[i]===k}">${l}</button>`).join('')}</div></div>`}
+function renderCI(){ $('#checkin').innerHTML=stm.map((_,i)=>stmRow(i,'in')).join(''); $('#checkout').innerHTML=stm.map((_,i)=>stmRow(i,'out')).join('');}
+renderCI();
+document.addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;const i=b.parentNode.dataset.i;ans[i]=b.dataset.k;store.set('checkin',ans);
+  const open=$$('.reveal.show').map(r=>r.id);renderCI();open.forEach(id=>{const r=document.getElementById(id);if(r)r.classList.add('show')})});
+$('#revealAll').onclick=()=>{renderCI();$$('#checkout .reveal').forEach(r=>r.classList.add('show'))};
+
+/* ---------- sort game (tap) ---------- */
+function sortGame(el,key,pts,bins,items){
+  const root=$(el);let sel=null,right=0;
+  root.innerHTML=`<div class="pool" aria-label="Karten"></div><div class="bins">${bins.map((b,i)=>`<button type="button" class="bin" data-b="${i}"><b>${b}</b><div class="in"></div></button>`).join('')}</div><div class="gmsg" aria-live="polite"></div><p><button type="button" class="btn small ghost" data-r>↺ Nochmal</button></p>`;
+  const pool=root.querySelector('.pool'),msg=root.querySelector('.gmsg');
+  function start(){right=0;sel=null;msg.textContent='';msg.className='gmsg';root.querySelectorAll('.bin .in').forEach(x=>x.innerHTML='');
+    pool.innerHTML=shuffle(items).map(([t,b,why])=>`<button type="button" class="chip" data-b="${b}" data-w="${esc(why||'')}">${esc(t)}</button>`).join('')}
+  start();
+  root.addEventListener('click',e=>{
+    if(e.target.closest('[data-r]')){start();return}
+    const c=e.target.closest('.pool .chip');
+    if(c){root.querySelectorAll('.chip.sel').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');sel=c;root.querySelectorAll('.bin').forEach(b=>b.classList.add('hot'));return}
+    const bin=e.target.closest('.bin');
+    if(bin&&sel){root.querySelectorAll('.bin').forEach(b=>b.classList.remove('hot'));
+      if(sel.dataset.b===bin.dataset.b){sel.classList.remove('sel');sel.classList.add('right');bin.querySelector('.in').appendChild(sel);right++;
+        msg.textContent=sel.dataset.w?('✔ '+sel.dataset.w):'✔ Richtig!';msg.className='gmsg ok';sel=null;
+        if(right===items.length){msg.textContent='🎉 Alles richtig sortiert! +'+pts+' XP';award(key,pts)}}
+      else{const s=sel;s.classList.add('wrong');setTimeout(()=>s.classList.remove('wrong'),450);msg.textContent='✗ Überleg noch einmal: Warum gehört die Karte woanders hin?';msg.className='gmsg'}}
+  });
+}
+sortGame('#g-chemie','chemie',10,['🧪 Hier geht es um Stoffe und ihre Veränderung','🌍 Das ist ein anderes Thema'],[
+ ['Kuchen backen','0','Beim Backen entstehen aus Teig neue Stoffe.'],['Fahrrad rostet','0','Aus Eisen wird Rost – ein neuer Stoff.'],['Shampoo herstellen','0'],['Feuerwerk','0','Salze färben die Flammen.'],['Akku im Handy','0','Im Akku reagieren Stoffe miteinander.'],
+ ['Ein Gedicht auswendig lernen','1'],['Die Uhrzeit ablesen','1'],['Fußball-Regeln','1']]);
+sortGame('#g-stoffe','stoffe',10,['Eisen','Gummi','Gold','Wasser','Zucker','Glas'],[
+ ['🔩 Nagel','0'],['🔑 Schlüssel','0','Viele Schlüssel bestehen aus Metall, z. B. Eisen oder Messing.'],['🎈 Luftballon','1'],['🥾 Gummistiefel','1'],['💍 Ring','2'],['🧊 Eiswürfel','3','Eis ist Wasser in fester Form.'],['🌧️ Regentropfen','3'],['🍬 Zuckerwürfel','4'],['🍭 Lolli','4'],['🫙 Marmeladenglas','5'],['👓 Brillenglas','5','Manche Brillengläser bestehen auch aus Kunststoff.']]);
+sortGame('#g-labor','labor',10,['✅ Erlaubt','⛔ Verboten'],[
+ ['Mia trägt beim Erhitzen eine Schutzbrille.','0'],['Tom bindet seine langen Haare zusammen.','0','Haare können Feuer fangen.'],['Ali liest die Versuchsanleitung vor dem Versuch.','0'],['Lea fächelt sich nach Erlaubnis den Geruch zu.','0','Zufächeln statt direkt riechen.'],['Ben meldet ein zerbrochenes Reagenzglas sofort.','0'],
+ ['Jonas isst sein Pausenbrot am Labortisch.','1','Reste giftiger Stoffe könnten auf dem Brot landen.'],['Emma probiert, ob das weiße Pulver süß ist.','1','Nie probieren – Etiketten können vertauscht sein!'],['Nils lässt seinen Rucksack im Gang stehen.','1','Fluchtwege müssen frei bleiben.'],['Sara kippt Reste einfach in den Ausguss.','1','Erst fragen, wie entsorgt wird.'],['Paul rennt mit der Flasche zum Platz.','1']]);
+sortGame('#g-entsorgung','entsorgung',10,['🚰 Waschbecken','🗑️ Mülltonne','🛢️ Kanister (Sondermüll)'],[
+ ['Salzwasser aus dem Versuch','0'],['Rotkohlsaft mit Essig','0'],['Benutztes Filterpapier','1'],['Abgekühltes, benutztes Streichholz','1','Heißes und Glühendes muss erst abkühlen!'],['Reste von Waschbenzin','2','Giftig für Wasserorganismen – nie in den Ausguss.'],['Lösung mit giftigem Metallsalz','2']]);
+sortGame('#g-hypo','hypo',10,['👀 Beobachtung','💭 Vermutung','🧠 Hypothese'],[
+ ['Die Farbe im Glas wird rot.','0'],['Das Magnesiastäbchen glüht oben hell.','0'],['Es zischt.','0'],
+ ['Vielleicht war das ein Zaubertrick.','1','Eine Idee ohne Begründung.'],['Ich glaube, im Glas war etwas drin.','1'],
+ ['Zitronensaft färbt Rotkohlsaft rot, weil er sauer ist wie Essig.','2','Begründet und überprüfbar.'],['Der Tintenkiller enthält denselben Stoff wie der Zauberstift, weil beide gleich wirken.','2']]);
+
+/* ---------- MC quiz ---------- */
+function quiz(el,key,ptsPer,qs){
+  const root=$(el);let i=0,score=0;
+  function show(){if(i>=qs.length){root.innerHTML=`<p class="gmsg ok">🎉 ${score} von ${qs.length} richtig! +${score*ptsPer} XP</p><button type="button" class="btn small ghost">↺ Nochmal</button>`;award(key,score*ptsPer);root.querySelector('button').onclick=()=>{i=0;score=0;show()};return}
+    const [q,opts,c,ex]=qs[i];const order=shuffle(opts.map((o,k)=>[o,k]));
+    root.innerHTML=`<p class="qcount">Frage ${i+1} von ${qs.length}</p><p style="font-weight:700;color:#fff">${q}</p><div class="mc">${order.map(([o,k])=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join('')}</div><p class="gmsg" aria-live="polite"></p>`;
+    let answered=false;
+    root.querySelectorAll('.mc button').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const ok=+b.dataset.k===c;if(ok)score++;
+      b.classList.add(ok?'right':'wrong');if(!ok)root.querySelector(`.mc button[data-k="${c}"]`).classList.add('right');
+      const m=root.querySelector('.gmsg');m.innerHTML=(ok?'✔ ':'✗ ')+esc(ex||'')+' <button type="button" class="btn small" style="margin-left:8px">Weiter →</button>';m.className='gmsg'+(ok?' ok':'');
+      m.querySelector('button').onclick=()=>{i++;show()}})}
+  show();
+}
+
+/* ---------- GHS ---------- */
+const sym={
+ GHS01:'<polygon points="50,24 55,38 68,30 62,44 76,46 63,53 72,64 58,60 56,74 50,62 44,74 42,60 28,64 37,53 24,46 38,44 32,30 45,38" fill="#111"/><circle cx="26" cy="32" r="3" fill="#111"/><circle cx="74" cy="70" r="3" fill="#111"/><circle cx="30" cy="70" r="2.5" fill="#111"/>',
+ GHS02:'<path d="M50 24 C58 36 64 42 62 56 C61 66 55 72 50 72 C42 72 37 65 38 56 C39 49 44 47 45 40 C49 46 50 50 52 52 C54 44 53 34 50 24Z" fill="#111"/><rect x="32" y="74" width="36" height="4" fill="#111"/>',
+ GHS03:'<circle cx="50" cy="62" r="11" fill="none" stroke="#111" stroke-width="5"/><path d="M50 24 C56 32 60 37 58 46 C57 51 54 53 50 53 C45 53 42 49 43 44 C44 40 47 39 47 35 C49 38 50 40 51 41 C52 36 52 30 50 24Z" fill="#111"/><rect x="32" y="76" width="36" height="4" fill="#111"/>',
+ GHS04:'<g transform="rotate(-35 50 52)"><rect x="40" y="30" width="20" height="44" rx="9" fill="#111"/><rect x="46" y="24" width="8" height="8" fill="#111"/></g>',
+ GHS05:'<g fill="#111"><rect x="28" y="24" width="8" height="18" transform="rotate(25 32 33)"/><rect x="58" y="24" width="8" height="18" transform="rotate(25 62 33)"/><circle cx="31" cy="48" r="2.5"/><circle cx="62" cy="48" r="2.5"/><rect x="24" y="56" width="22" height="7"/><path d="M54 56 h22 v7 h-6 l-2 4 l-3 -4 h-11z"/><rect x="28" y="66" width="44" height="6" rx="2"/></g>',
+ GHS06:'<g fill="#111"><circle cx="50" cy="40" r="13"/><rect x="43" y="49" width="14" height="8" rx="2"/><path d="M30 60 L70 78 M70 60 L30 78" stroke="#111" stroke-width="6" stroke-linecap="round"/></g><circle cx="45" cy="39" r="3.5" fill="#fff"/><circle cx="55" cy="39" r="3.5" fill="#fff"/>',
+ GHS07:'<rect x="46" y="26" width="8" height="32" rx="3" fill="#111"/><circle cx="50" cy="68" r="5" fill="#111"/>',
+ GHS08:'<g fill="#111"><circle cx="50" cy="30" r="7"/><path d="M36 76 V48 Q36 40 50 40 Q64 40 64 48 V76Z"/></g><polygon points="50,47 53,55 61,55 55,60 57,68 50,63 43,68 45,60 39,55 47,55" fill="#fff"/>',
+ GHS09:'<g fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round"><path d="M36 74 V38 M36 50 L28 42 M36 46 L44 36 M36 58 L42 52"/><path d="M26 76 H74"/></g><path d="M50 66 Q60 58 70 66 Q60 72 50 66Z M70 66 L76 61 V71Z" fill="#111"/>'};
+const ghs=[['GHS01','explosiv','Kann explodieren, z. B. durch Schlag oder Erwärmung.'],['GHS02','entzündbar','Fängt leicht Feuer: von Flammen fernhalten!'],['GHS03','brandfördernd','Fördert die Verbrennung anderer Stoffe.'],['GHS04','Gas unter Druck','Gasflasche: kann bei Erwärmung platzen.'],['GHS05','ätzend','Zerstört Haut, Augen und Metalle.'],['GHS06','giftig','Schon kleine Mengen können tödlich sein.'],['GHS07','Achtung, gesundheitsschädlich','Reizt Haut, Augen oder Atemwege.'],['GHS08','gesundheitsgefährdend','Kann langfristig krank machen, z. B. Krebs.'],['GHS09','umweltgefährdend','Giftig für Fische und andere Wasserlebewesen.']];
+const dia=(id,size)=>`<svg viewBox="0 0 100 100" ${size?`width="${size}" height="${size}"`:''} aria-hidden="true"><rect x="18" y="18" width="64" height="64" transform="rotate(45 50 50)" fill="#fff" stroke="#d40000" stroke-width="7" rx="3"/>${sym[id]}</svg>`;
+$('#ghsgrid').innerHTML=ghs.map(([id,n,d])=>`<button type="button" class="ghs" aria-label="${id}: ${n}. Antippen zum Umdrehen"><div class="in"><div class="f">${dia(id)}<small>${id}</small></div><div class="b"><b>${n}</b><span>${d}</span></div></div></button>`).join('');
+$$('.ghs').forEach(b=>b.onclick=()=>b.classList.toggle('flip'));
+
+/* memory */
+(function(){const pick=shuffle(ghs).slice(0,6);let cards=shuffle(pick.flatMap(([id,n])=>[{id,t:'p'},{id,t:'n',n}]));let open=[],found=0,tries=0,lock=false;
+ const el=$('#mem');
+ function render(){el.innerHTML=cards.map((c,i)=>`<button type="button" data-i="${i}" aria-label="Karte ${i+1}"><span class="back">?</span></button>`).join('');$('#memInfo').textContent='Versuche: 0';}
+ render();
+ el.onclick=e=>{const b=e.target.closest('button');if(!b||lock||b.classList.contains('open')||b.classList.contains('found'))return;const c=cards[b.dataset.i];
+  b.classList.add('open');b.innerHTML=c.t==='p'?dia(c.id):`<span>${esc(c.n)}</span>`;b.setAttribute('aria-label',c.t==='p'?c.id:c.n);open.push(b);
+  if(open.length===2){tries++;$('#memInfo').textContent='Versuche: '+tries;const [a,d]=open.map(x=>cards[x.dataset.i]);
+   if(a.id===d.id&&a.t!==d.t){open.forEach(x=>{x.classList.remove('open');x.classList.add('found')});open=[];found++;
+    if(found===6){$('#memMsg').textContent='🎉 Alle Paare gefunden in '+tries+' Versuchen! +15 XP';$('#memMsg').className='gmsg ok';award('mem',15)}}
+   else{lock=true;setTimeout(()=>{open.forEach(x=>{x.classList.remove('open');x.innerHTML='<span class="back">?</span>'});open=[];lock=false},900)}}};
+})();
+
+/* etikett */
+$('#etikett').innerHTML=`<div class="row"><div><b style="font-size:20px">Waschbenzin</b><br><small>Gemisch verschiedener Stoffe</small></div><span class="sig">Gefahr</span><div>${['GHS02','GHS07','GHS08','GHS09'].map(i=>dia(i)).join('')}</div></div>
+<b>Gefahrenhinweise (H-Sätze), Auswahl:</b><br>H225 Flüssigkeit und Dampf leicht entzündbar.<br>H304 Kann bei Verschlucken und Eindringen in die Atemwege tödlich sein.<br>H336 Kann Schläfrigkeit und Benommenheit verursachen.<br>H411 Giftig für Wasserorganismen, mit langfristiger Wirkung.<br><br>
+<b>Sicherheitshinweise (P-Sätze), Auswahl:</b><br>P210 Von Hitze, Funken, offener Flamme fernhalten. Nicht rauchen.<br>P273 Freisetzung in die Umwelt vermeiden.<br>P331 Kein Erbrechen herbeiführen.`;
+quiz('#q-etikett','etikett',2,[
+ ['Wie gefährlich ist Waschbenzin laut Signalwort?',['Sehr gefährlich – das Signalwort heißt „Gefahr“','Wenig gefährlich – das Signalwort heißt „Achtung“','Gar nicht – es gibt kein Signalwort'],0,'„Gefahr“ steht für die gefährlicheren Stoffe.'],
+ ['Warum darf Waschbenzin nicht in die Nähe des Gasbrenners?',['Es ist leicht entzündbar (H225, GHS02).','Es ist ätzend.','Es ist explosiv wie Feuerwerk.'],0,'Flamme + entzündbarer Stoff = Brandgefahr.'],
+ ['Wie entsorgst du Reste von Waschbenzin?',['Im Kanister für Sondermüll','Im Waschbecken mit viel Wasser','In der Mülltonne'],0,'GHS09 und H411: giftig für Wasserorganismen.'],
+ ['Was sagt ein P-Satz?',['Wie man sich schützt','Welche Farbe der Stoff hat','Wer den Stoff hergestellt hat'],0,'P = precaution (Vorsicht).'],
+ ['Welches Piktogramm warnt vor langfristigen Gesundheitsschäden?',['GHS08 (Person mit Stern)','GHS07 (Ausrufezeichen)','GHS04 (Gasflasche)'],0,'GHS08: z. B. Organschäden bei längerer Einwirkung.']]);
+
+/* safety icons */
+const icons={
+ brille:['Schutzbrille','<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="6" fill="#1f56ad"/><circle cx="13" cy="21" r="6" fill="none" stroke="#fff" stroke-width="3"/><circle cx="27" cy="21" r="6" fill="none" stroke="#fff" stroke-width="3"/><path d="M19 21h2M7 19 4 16M33 19l3-3" stroke="#fff" stroke-width="3"/></svg>'],
+ haare:['Haare zusammenbinden','<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="6" fill="#1f56ad"/><circle cx="20" cy="17" r="8" fill="#fff"/><path d="M26 12 q8 2 6 10" stroke="#fff" stroke-width="3" fill="none"/><rect x="12" y="26" width="16" height="9" rx="4" fill="#fff"/></svg>'],
+ flamm:['offene Flamme','<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="6" fill="#e8582a"/><path d="M20 7c4 6 8 9 7 16-1 6-4 9-7 9s-7-3-7-8c0-4 3-5 3-9 2 3 3 5 4 6 1-4 1-9 0-14z" fill="#fff"/></svg>'],
+ ausruf:['Achtung (GHS07)','<svg viewBox="0 0 100 100">'+'<rect x="18" y="18" width="64" height="64" transform="rotate(45 50 50)" fill="#fff" stroke="#d40000" stroke-width="7" rx="3"/>'+'<rect x="46" y="26" width="8" height="32" rx="3" fill="#111"/><circle cx="50" cy="68" r="5" fill="#111"/></svg>'],
+ waschb:['Waschbecken','<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="6" fill="#5b6675"/><path d="M8 20h24v4a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8z" fill="#fff"/><path d="M20 8v8M16 8h8" stroke="#fff" stroke-width="3"/></svg>']};
+[['ic-brille','brille'],['ic-haare','haare'],['ic-flamm','flamm'],['ic-brille2','brille'],['ic-haare2','haare'],['ic-brille3','brille'],['ic-ausruf','ausruf'],['ic-brille4','brille'],['ic-ausruf2','ausruf'],['ic-waschb','waschb']].forEach(([id,k])=>{const e=document.getElementById(id);if(e)e.innerHTML=icons[k][1]+icons[k][0]});
+
+/* ---------- burner simulator ---------- */
+(function(){
+ const svg=$('#burner'),st=$('#status'),gas=$('#gas'),air=$('#air'),stick=$('#stick');
+ let match=false,lit=false,gasLeak=0,timer=null,steps={};
+ const base=`<defs><radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6b0"/><stop offset="1" stop-color="#ff7a00" stop-opacity="0"/></radialGradient></defs>
+ <rect x="104" y="170" width="32" height="140" rx="4" fill="#a9b4c2" stroke="#5b6675" stroke-width="2"/>
+ <rect x="96" y="270" width="48" height="24" rx="6" fill="#7d8899"/><rect x="104" y="276" width="8" height="12" id="airhole" fill="#111"/><rect x="128" y="276" width="8" height="12" fill="#111"/>
+ <ellipse cx="120" cy="340" rx="74" ry="14" fill="#5b6675"/><rect x="46" y="326" width="148" height="14" fill="#7d8899"/><ellipse cx="120" cy="326" rx="74" ry="12" fill="#a9b4c2"/>
+ <rect x="112" y="300" width="16" height="26" fill="#7d8899"/>`;
+ function flamePath(h,w){return `M${120-w} 170 C${120-w} ${170-h*.35} ${120-w*.35} ${170-h*.7} 120 ${170-h} C${120+w*.35} ${170-h*.7} ${120+w} ${170-h*.35} ${120+w} 170Z`}
+ function draw(){
+  const g=+gas.value,a=+air.value;let f='';
+  if(lit&&g>0){
+   const h=60+g*.9, w=12+g*.08;
+   if(a<25){f=`<g class="flame-anim"><path d="${flamePath(h*1.15,w*1.1)}" fill="#ffb21a" opacity=".95"/><path d="${flamePath(h*.8,w*.75)}" fill="#ffe27a"/><path d="${flamePath(h*.3,w*.4)}" fill="#6aa0ff" opacity=".7"/></g>`}
+   else if(a<70){f=`<g class="flame-anim"><path d="${flamePath(h,w)}" fill="#3d6bff" opacity=".45"/><path d="${flamePath(h*.55,w*.6)}" fill="#6a8dff" opacity=".7"/></g>`}
+   else{f=`<g class="flame-anim"><path d="${flamePath(h*.85,w*.95)}" fill="#3557ff" opacity=".5"/><path d="${flamePath(h*.38,w*.62)}" fill="#7fd6ff" opacity=".95"/></g>`}
+  }
+  let sk='';
+  if(lit&&g>0&&+stick.value>0){
+   const h=(60+g*.9)*(a>=70?.85:a>=25?1:1.15);const y=170-(+stick.value/100)*h*1.05;const rel=(170-y)/h;
+   let col='#444',spots='',txt='';
+   if(a>=70){const tip=.38;
+     if(rel<tip-.06){spots=`<circle cx="${120-(12+g*.08)*.5}" cy="${y}" r="6" fill="url(#glow)"/><circle cx="${120+(12+g*.08)*.5}" cy="${y}" r="6" fill="url(#glow)"/>`;txt='Im inneren Kegel: Das Stäbchen glüht nur an zwei Stellen am Rand. In der Mitte ist unverbranntes Gas – dort ist es „kühl“ (ca. 300 °C).'}
+     else if(rel<tip+.12){col='#fff3a0';spots=`<circle cx="120" cy="${y}" r="16" fill="url(#glow)"/>`;txt='🔥 Knapp über der Spitze des inneren Kegels: Hier glüht es am hellsten – die heißeste Stelle (ca. 1500 °C)!'}
+     else if(rel<1){col='#ffb347';spots=`<circle cx="120" cy="${y}" r="10" fill="url(#glow)" opacity=".7"/>`;txt='Äußere Flamme: Das Stäbchen glüht orange, aber schwächer (ca. 1000–1200 °C).'}
+     else txt='Über der Flamme: kaum Glühen.'}
+   else if(a>=25){col=rel<1?'#ffb347':'#444';txt='Nichtleuchtende Flamme: Das Stäbchen glüht orange. Stelle die rauschende Flamme ein, um die heißeste Stelle zu finden.'}
+   else{col='#555';txt='Leuchtende Flamme: Das Stäbchen wird schwarz – Ruß! Die gelbe Flamme ist nicht so heiß.'}
+   sk=`${spots}<rect x="40" y="${y-3}" width="160" height="6" rx="3" fill="${col}" opacity=".95"/><rect x="190" y="${y-6}" width="40" height="12" rx="3" fill="#888"/>`;
+   st.innerHTML='<b>Magnesiastäbchen:</b> '+txt; if(a>=70&&rel>=.32&&rel<.5){steps.hot=1;check()}
+  }
+  const m=match&&!lit?`<g transform="translate(150,${lit?0:150})"><rect x="0" y="0" width="50" height="4" fill="#d9b382"/><circle cx="0" cy="2" r="4" fill="#a33"/><path d="M-4 0 c-6 -10 -2 -16 0 -20 c3 6 6 10 2 20z" fill="#ffb21a" class="flame-anim"/></g>`:'';
+  const leak=(!lit&&g>0)?`<g opacity="${Math.min(1,gasLeak/4)}"><circle cx="112" cy="150" r="10" fill="#9ee" opacity=".25"/><circle cx="128" cy="128" r="14" fill="#9ee" opacity=".2"/><circle cx="116" cy="104" r="18" fill="#9ee" opacity=".15"/></g>`:'';
+  svg.innerHTML=base+leak+f+sk+m;
+ }
+ function check(){if(steps.yellow&&steps.blue&&steps.roar&&steps.hot&&steps.off){award('sim',15);st.innerHTML+='<br><b>🎉 Alles erforscht! +15 XP</b>'}}
+ function status(){
+  const g=+gas.value,a=+air.value;
+  if(!lit){
+   if(g>0&&!match){st.innerHTML='<span class="warn">⚠️ Gas strömt aus, aber es brennt nichts! Gashahn sofort schließen. Erst das Streichholz anzünden, dann den Gashahn öffnen.</span>';return}
+   if(g>0&&match){if(a>30){st.innerHTML='<span class="warn">⚠️ Die Luftzufuhr ist offen. Mit viel Luft schlägt die Flamme leicht zurück. Schließe zuerst die Luftzufuhr!</span>';return}
+     lit=true;match=false;st.innerHTML='✅ Die Flamme brennt. Jetzt Gas und Luft regulieren.';return}
+   st.innerHTML=match?'🔥 Das Streichholz brennt. Öffne jetzt den Gashahn (Luftzufuhr geschlossen lassen).':'Brenner ist aus. Was machst du zuerst?';return}
+  if(g===0){lit=false;st.innerHTML=a>0?'Flamme aus. Tipp: Beim Ausschalten erst die Luftzufuhr schließen, dann das Gas.':'✅ Richtig ausgeschaltet: erst Luft, dann Gas zu.';if(a===0){steps.off=1;check()}return}
+  if(a<25){st.innerHTML='<b>Leuchtende Flamme</b>: gelb, ruhig, rußt. Ca. 1000 °C. Gut sichtbar – „Parkflamme“.';steps.yellow=1}
+  else if(a<70){st.innerHTML='<b>Nichtleuchtende Flamme</b>: blau, kaum sichtbar, leises Rauschen. Heißer als die gelbe.';steps.blue=1}
+  else{st.innerHTML='<b>Rauschende Flamme</b>: blau mit hellblauem inneren Kegel, laut rauschend. Die heißeste Flamme – damit wird erhitzt. Teste mit dem Magnesiastäbchen!';steps.roar=1}
+  check();
+ }
+ gas.oninput=()=>{status();draw();clearInterval(timer);if(!lit&&+gas.value>0){gasLeak=0;timer=setInterval(()=>{gasLeak++;draw();if(lit||+gas.value===0)clearInterval(timer)},500)}};
+ air.oninput=()=>{status();draw()};stick.oninput=()=>{draw()};
+ $('#bMatch').onclick=()=>{if(lit){st.innerHTML='Die Flamme brennt doch schon!';return}match=true;status();draw()};
+ $('#bReset').onclick=()=>{match=false;lit=false;gas.value=0;air.value=0;stick.value=0;clearInterval(timer);status();draw()};
+ draw();
+})();
+
+/* ---------- order games ---------- */
+function orderGame(el,msgEl,key,pts,steps){
+ const root=$(el),msg=$(msgEl);let next=0;
+ function start(){next=0;msg.textContent='';msg.className='gmsg';root.innerHTML=shuffle(steps.map((s,i)=>[s,i])).map(([s,i])=>`<li><button type="button" data-i="${i}"><span class="no">?</span>${esc(s)}</button></li>`).join('')}
+ start();
+ root.onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('placed'))return;
+  if(+b.dataset.i===next){b.classList.add('placed');b.querySelector('.no').textContent=next+1;next++;
+   if(next===steps.length){msg.innerHTML='🎉 Perfekte Reihenfolge! +'+pts+' XP <button type="button" class="btn small ghost">↺</button>';msg.className='gmsg ok';award(key,pts);msg.querySelector('button').onclick=start}}
+  else{b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),450);msg.textContent='✗ Noch nicht dran. Was muss vorher passieren?';msg.className='gmsg'}};
+}
+orderGame('#order','#orderMsg','order',10,['Schutzbrille aufsetzen, lange Haare zusammenbinden','Brenner auf die feuerfeste Unterlage stellen, Schlauch prüfen','Luftzufuhr am Brenner schließen','Streichholz anzünden','Gashahn am Tisch öffnen','Flamme von der Seite an der Rohröffnung entzünden','Gasmenge regulieren, dann Luftzufuhr öffnen']);
+orderGame('#proto','#protoMsg','proto',10,['Aufgabe / Frage','Hypothese','Materialien','Durchführung (ggf. mit Skizze)','Beobachtung','Auswertung']);
+
+/* ---------- flame colours ---------- */
+(function(){
+ const salts=[['ohne Salz','#3d6bff','Blaue rauschende Flamme.',0],['Kochsalz (Natriumchlorid)','#ffcc00','Leuchtend gelb – wie Straßenlaternen!',0],['Kaliumchlorid','#c39bff','Blass violett (oft vom Gelb des Natriums überdeckt).',0],['Calciumchlorid','#ff6a2a','Ziegelrot.',0],['Lithiumchlorid','#ff1f4b','Karminrot. Nur als Vorführung der Lehrkraft.',1],['Strontiumchlorid','#ff2a2a','Leuchtend rot – Rot im Feuerwerk. Nur Lehrkraft.',1],['Kupfer(II)-chlorid','#2fe0a0','Grün – Grün im Feuerwerk. Giftig, nur Lehrkraft.',1]];
+ const svg=$('#fcolor'),tried=new Set();
+ function draw(c){svg.innerHTML=`<rect x="104" y="190" width="32" height="90" fill="#a9b4c2"/><g class="flame-anim"><path d="M92 190 C92 140 110 90 120 40 C130 90 148 140 148 190Z" fill="${c}" opacity=".7"/><path d="M104 190 C104 160 114 140 120 120 C126 140 136 160 136 190Z" fill="#7fd6ff" opacity=".9"/></g><rect x="20" y="148" width="100" height="5" rx="2" fill="#ccc"/>`}
+ $('#salts').innerHTML=salts.map(([n,,,l],i)=>`<button type="button" data-i="${i}">${l?'👩‍🏫 ':''}${esc(n)}</button>`).join('');
+ $('#salts').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#salts button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const s=salts[b.dataset.i];draw(s[1]);$('#fstatus').innerHTML=`<b>${esc(s[0])}:</b> ${esc(s[2])}`;tried.add(b.dataset.i);if(tried.size>=5)award('farbe',5)};
+ draw('#3d6bff');
+})();
+
+/* ---------- rotkohl lab ---------- */
+(function(){
+ const items=[['Wasser','#7b3fa0','violett (neutral)'],['Essig','#d7263d','rot (sauer)'],['Zitronensaft','#e0216a','rot-pink (sauer)'],['Mineralwasser','#9a3f9a','rotviolett (schwach sauer)'],['Natron','#2f6fd6','blau (schwach alkalisch)'],['Seifenlösung','#109c9c','blaugrün (alkalisch)'],['Soda','#2e9e4f','grün (alkalisch)']];
+ const lab=$('#lab'),tried=new Set();
+ lab.innerHTML=items.map(([n],i)=>`<button type="button" class="tube" data-i="${i}"><svg viewBox="0 0 56 96" aria-hidden="true"><path d="M14 4 h28 v74 a14 14 0 0 1 -28 0z" fill="#fff" stroke="#9aa3b5" stroke-width="2"/><path id="t${i}" class="liq" d="M15.5 40 h25 v38 a12.5 12.5 0 0 1 -25 0z" fill="#7b3fa0"/></svg>${esc(n)}</button>`).join('');
+ lab.onclick=e=>{const b=e.target.closest('.tube');if(!b)return;const i=b.dataset.i,[n,c,t]=items[i];const p=$('#t'+i);p.setAttribute('fill','#7b3fa0');setTimeout(()=>p.setAttribute('fill',c),250);tried.add(i);
+  $('#labMsg').textContent=`${n}: Der Rotkohlsaft wird ${t}. (${tried.size}/${items.length} getestet)`;$('#labMsg').className='gmsg ok';if(tried.size===items.length){$('#labMsg').textContent+=' 🎉 +10 XP';award('lab',10)}};
+})();
+
+/* ---------- raster ---------- */
+const rs=['beschreiben, womit sich Chemie beschäftigt.','Stoffe und Körper unterscheiden.','die Laborregeln nennen und begründen.','die Gefahren-Piktogramme erkennen.','ein Gefahrstoff-Etikett lesen.','Reste richtig entsorgen.','den Gasbrenner sicher entzünden und ausschalten.','die drei Flammenarten unterscheiden.','Beobachtung, Vermutung und Hypothese unterscheiden.','ein Protokoll nach Schema schreiben.'];
+let rv=store.get('raster',{});
+function rr(){$('#raster').innerHTML='<tr><th>Ich kann …</th><th>😀 / 🙂 / 😐</th></tr>'+rs.map((t,i)=>`<tr><td>${esc(t)}</td><td><div class="smile" data-i="${i}">${['😀','🙂','😐'].map((s,k)=>`<button type="button" data-k="${k}" class="${rv[i]===k?'on':''}" aria-label="${['sicher','ziemlich sicher','noch unsicher'][k]}" aria-pressed="${rv[i]===k}">${s}</button>`).join('')}</div></td></tr>`).join('')}
+rr();$('#raster').onclick=e=>{const b=e.target.closest('button');if(!b)return;rv[b.parentNode.dataset.i]=+b.dataset.k;store.set('raster',rv);rr()};
+
+/* ---------- final quiz ---------- */
+quiz('#q-final','final',2,[
+ ['Womit beschäftigt sich die Chemie?',['Mit Stoffen, ihren Eigenschaften und ihren Veränderungen','Mit Lebewesen und ihrer Entwicklung','Mit Kräften und Bewegungen'],0,'Chemie = Lehre von den Stoffen.'],
+ ['Was ist ein Körper?',['Ein Gegenstand mit Form und Masse, z. B. ein Nagel','Ein Material wie Eisen','Nur der menschliche Leib'],0,'Der Nagel ist der Körper, Eisen der Stoff.'],
+ ['Welche Aussage ist eine Stoffeigenschaft von Zucker?',['Er schmeckt süß und löst sich in Wasser.','Er ist würfelförmig.','Er wiegt 3 g.'],0,'Form und Masse gehören zum Körper.'],
+ ['Was bedeutet dieses Piktogramm: rotes Karo mit Flamme?',['entzündbar','ätzend','umweltgefährdend'],0,'GHS02.'],
+ ['Was machst du beim Entzünden des Gasbrenners ZUERST?',['Schutzbrille auf, Haare zusammenbinden','Gashahn öffnen','Luftzufuhr ganz öffnen'],0,'Sicherheit geht vor.'],
+ ['Wo ist die rauschende Flamme am heißesten?',['Knapp über der Spitze des inneren Kegels','Ganz unten am Brennerrohr','In der gelben Spitze'],0,'Ca. 1500 °C.'],
+ ['Was ist eine Hypothese?',['Eine begründete Vermutung, die man überprüfen kann','Das, was man im Experiment sieht','Eine Regel im Chemieraum'],0,'Begründet und überprüfbar.'],
+ ['Was gehört NICHT in den Abschnitt „Beobachtung“ eines Protokolls?',['Die Erklärung, warum etwas passiert','Die Farbänderung','Ein Geräusch'],0,'Erklärungen gehören in die Auswertung.'],
+ ['Warum wurde der Rotkohlsaft mit Zitronensaft rot?',['Zitronensaft ist sauer; der Rotkohlfarbstoff zeigt das an.','Zitronensaft ist rot gefärbt.','Es war ein Zaubertrick.'],0,'Der Farbstoff ist ein Anzeiger für sauer und alkalisch.'],
+ ['Wohin kommen Reste giftiger Stoffe?',['In einen Sammelbehälter (Kanister) der Lehrkraft','In den Ausguss','In den Hausmüll'],0,'Sondermüll!']]);
+
+/* ---------- glossar ---------- */
+const gl=[['Chemie','Naturwissenschaft von den Stoffen, ihren Eigenschaften und Veränderungen.'],['Stoff','Material, aus dem ein Körper besteht, z. B. Eisen, Zucker, Wasser.'],['Körper','Gegenstand mit Form und Masse, z. B. Nagel, Zuckerwürfel.'],['Stoffeigenschaft','Merkmal, an dem man einen Stoff erkennt, z. B. Farbe, Geruch, Löslichkeit.'],['Gefahrstoff','Stoff mit gefährlichen Eigenschaften, gekennzeichnet durch Piktogramme.'],['GHS-Piktogramm','Rotes Karo mit schwarzem Zeichen; weltweit einheitliche Gefahrenkennzeichnung.'],['Signalwort','„Gefahr“ (sehr gefährlich) oder „Achtung“ (weniger gefährlich).'],['H-Satz / P-Satz','H: Gefahrenhinweis. P: Sicherheitshinweis, wie man sich schützt.'],['Recycling','Sortierte Abfälle werden zu neuen Stoffen verarbeitet.'],['Wertstoff','Abfall, aus dem durch Recycling wertvolle Stoffe gewonnen werden.'],['Gasbrenner','Gerät zum Erhitzen; Gas und Luft werden gemischt und verbrannt.'],['rauschende Flamme','Heißeste Flamme des Gasbrenners: blau, mit innerem Kegel.'],['Magnesiastäbchen','Hitzebeständiges Stäbchen, das in der Flamme glüht.'],['Beobachtung','Was man mit den Sinnen wirklich wahrnimmt – ohne Erklärung.'],['Vermutung','Eine Idee, was passieren könnte.'],['Hypothese','Begründete Vermutung, die man mit einem Experiment überprüfen kann.'],['Experiment','Geplanter Versuch, um eine Hypothese zu überprüfen.'],['Protokoll','Genaue schriftliche Aufzeichnung eines Experiments nach festem Schema.'],['sauer / alkalisch','Eigenschaften von Lösungen; Rotkohlsaft zeigt sie durch Farben an.']];
+$('#gloss').innerHTML=gl.map(([t,d])=>`<div><b>${esc(t)}</b>${esc(d)}</div>`).join('');
+
+updXP();
+})();
+</script>
+</body>
+</html>

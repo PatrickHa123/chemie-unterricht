@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lehrerversion · Chemie-Start · Das Zaubertrank-Rätsel · Jg. 7</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#f7f6f3;--card:#fff;--ink:#1d1b26;--muted:#5f5b6b;--line:#e3ddd4;--or:#e8582a;--orbg:#fff0e8;--lk:#b85c00;--rot:#d7263d;--vio:#7b3fa0;--blau:#2f6fd6;--gruen:#2e9e4f;--tue:#0b7d6b;
+--font:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0 0 8px}
+h2{font-size:28px;margin:44px 0 12px;line-height:1.15}
+h3{font-size:20px;margin:26px 0 8px}
+p{margin:0 0 .8em}
+a{color:var(--blau)}
+nav{position:sticky;top:0;z-index:10;background:rgba(247,246,243,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;min-height:56px;align-items:center}
+nav a{flex:0 0 auto;padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center}
+nav a:hover{background:var(--orbg)}
+header{padding:36px 0 18px;border-bottom:1px solid var(--line);background:linear-gradient(160deg,#fff3e6,var(--bg))}
+.lk{display:inline-block;background:var(--lk);color:#fff;font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px;margin-bottom:10px}
+.card{background:var(--card);border-radius:16px;padding:18px 20px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 6px 20px -12px rgba(0,0,0,.2);margin:14px 0}
+.warn{background:#fff6e0;border-left:5px solid #e8b400}
+.tip{background:#eef6ff;border-left:5px solid var(--blau)}
+.tablewrap{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f3efe9;font-weight:700}
+td.t{white-space:nowrap;font-weight:700;color:var(--or)}
+.ds{border-top:6px solid var(--c)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#efeaf7;color:var(--vio);margin:1px 2px}
+ul,ol{padding-left:22px;margin:.3em 0 .8em}
+li{margin:.25em 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.glass{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;text-align:center;font-size:14px}
+@media(max-width:600px){.glass{grid-template-columns:repeat(2,1fr)}}
+.glass div{border-radius:12px;padding:10px 6px;color:#fff;font-weight:600}
+details{border:1px solid var(--line);border-radius:12px;background:#fff;margin:8px 0}
+summary{padding:10px 14px;font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+details > div{padding:0 14px 12px}
+footer{padding:40px 0 60px;color:var(--muted);font-size:14px}
+@media print{nav{display:none}details{border:0}details>div{display:block}.card{box-shadow:none;border:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<nav aria-label="Abschnitte"><div class="wrap">
+<a href="#ueberblick">Überblick</a><a href="#ds1">DS 1</a><a href="#ds2">DS 2</a><a href="#ds3">DS 3</a><a href="#ds4">DS 4</a><a href="#versuche">Versuche & Material</a><a href="#fehl">Schülervorstellungen</a><a href="#loes">Lösungen</a><a href="#alt">Ohne Fachraum</a><a href="index.html">→ Schülerseite</a>
+</div></nav>
+
+<header><div class="wrap">
+<span class="lk">LEHRERVERSION</span>
+<h1>Chemie-Start Jg. 7 · Das Zaubertrank-Rätsel</h1>
+<p>Einstiegsreihe in den Chemieunterricht · UV 7.1 „Stoffe im Alltag“ (Teil 1) · 4 Doppelstunden à 90 Min. · <i>Chemie heute 1</i>, S. 10–25 · Kaiserin-Augusta-Schule Köln</p>
+</div></header>
+
+<main class="wrap">
+
+<h2 id="ueberblick">Überblick und Idee</h2>
+<div class="card">
+<p><b>Rahmen:</b> Ein Phänomen zum Staunen (der „Zaubertrank“ aus Rotkohlsaft) eröffnet DS 1. Es bleibt bewusst ungelöst und wird in DS 4 mit dem Werkzeug des naturwissenschaftlichen Arbeitens (Hypothese → Experiment → Protokoll) aufgelöst. So verbinden sich die vier Doppelstunden und die SuS erleben: Chemie ist kein Zauber, sondern ein Weg, Rätsel zu lösen.</p>
+<p><b>Gamification:</b> Mini-Spiele (Sortieren, Memory, Reihenfolge, Quiz, Simulationen) mit XP und Badges. XP werden nur lokal im Browser gespeichert (localStorage), keine Anmeldung, keine Daten an Dritte. <b>Keine Leistungsbewertung, kein Test</b> – das Abschluss-Quiz ist ein freiwilliger Selbstcheck.</p>
+<p><b>Ergebnissicherung:</b> im Heft bzw. in der Mappe (✏️-Symbol auf der Schülerseite).</p>
+</div>
+
+<div class="tablewrap"><table>
+<tr><th>DS</th><th>Thema</th><th>Kern</th><th>Buch / PPT</th><th>Experiment</th></tr>
+<tr><td class="t">1</td><td>Was ist Chemie?</td><td>Check-in, Zaubertrank, Placemat, Stoffe und Körper</td><td>S. 10–13 · PPT Folien 1–12</td><td>Zaubertrank (Lehrkraft-Demo)</td></tr>
+<tr><td class="t">2</td><td>Sicher im Labor</td><td>Laborordnung, GHS-Piktogramme, Etikett, Entsorgung/Recycling</td><td>S. 14–21 · PPT Folien 7, 13–21</td><td>Raumerkundung Sicherheitseinrichtungen</td></tr>
+<tr><td class="t">3</td><td>Gasbrenner-Führerschein</td><td>Aufbau, Entzünden, Flammenarten, Flammenzonen</td><td>PPT Folie 22</td><td>SuS: V1 Brenner, V2 Magnesiastäbchen, V3 Flammenfärbung (Bonus)</td></tr>
+<tr><td class="t">4</td><td>Wie Forscher denken</td><td>Beobachtung/Vermutung/Hypothese, Rotkohl-Praktikum, Protokoll, Auflösung, Check-out</td><td>S. 22–25 · PPT Folien 23–26</td><td>SuS: Rotkohl oder Blaukraut?</td></tr>
+</table></div>
+
+<h3>Kompetenzerwartungen (KLP NRW Chemie Sek I / schulinterner Lehrplan UV 7.1)</h3>
+<div class="tablewrap"><table>
+<tr><th>Bereich</th><th>Schwerpunkt</th><th>Wo in der Reihe</th></tr>
+<tr><td>UF1 Wiedergabe und Erklärung</td><td>Beschreibung von Phänomenen</td><td>DS 1 Zaubertrank, DS 3 Flammen</td></tr>
+<tr><td>UF3 Ordnung und Systematisierung</td><td>Klassifikation von Stoffen</td><td>DS 1 Stoffe/Körper, DS 2 Entsorgung, Kunststoffsorten</td></tr>
+<tr><td>E3 Vermutung und Hypothese</td><td>Unterscheidung von Vermutung, Hypothese und Beobachtung</td><td>DS 3 V2, DS 4 Sortierspiel und Rotkohl</td></tr>
+<tr><td>E4 Untersuchung und Experiment</td><td>angeleitete und selbstentwickelte Experimente, Experimentierregeln</td><td>DS 2 Laborordnung, DS 3 V1–V3, DS 4 Versuchsplanung</td></tr>
+<tr><td>K1 Dokumentation</td><td>Protokolle nach Schema, Tabellen</td><td>DS 3 Beobachtungstabelle, DS 4 Protokoll</td></tr>
+<tr><td>B (Bewertung)</td><td>Nachhaltigkeit, Umgang mit Information</td><td>DS 2 Kunststoffmüll, KI-Check, Quellen-Check</td></tr>
+</table></div>
+<p><b>Inhaltsfeld 1:</b> Einführung in sicheres Experimentieren · Umgang mit Laborgeräten (insbesondere Gasbrenner) · Stoffeigenschaften (Anbahnung). <b>Basiskonzept:</b> Struktur der Materie. <b>Vernetzung:</b> Stoffeigenschaften und Trennverfahren folgen im weiteren UV 7.1; Rotkohl → saure/alkalische Lösungen (UV 10).</p>
+
+<!-- DS1 -->
+<h2 id="ds1">DS 1 · Was ist Chemie?</h2>
+<div class="card ds" style="--c:var(--rot)"><div class="tablewrap"><table>
+<tr><th>Zeit</th><th>Phase</th><th>Inhalt / Handlung</th><th>Sozialform / Material</th></tr>
+<tr><td class="t">0–10</td><td>Orga</td><td>Begrüßung, Heft/Mappe, A/B-Wochen-Wechsel Chemieraum, mündliche Mitarbeit, Teams (PPT Folie 2). Kurz die vier Missionen auf der Seite zeigen.</td><td>Plenum · PPT</td></tr>
+<tr><td class="t">10–15</td><td>Check-in</td><td>Fünf Aussagen „stimmt / stimmt nicht“ allein auf dem Tablet. Nicht auflösen – Rückgriff in DS 4.</td><td>EA · Schülerseite</td></tr>
+<tr><td class="t">15–30</td><td>Einstieg Phänomen</td><td><b>Zaubertrank</b> vorführen (siehe Versuche). Stummer Impuls, dann: Beobachtung beschreiben, Idee als Frage notieren. Rätsel bewusst offenlassen („Am Ende der Reihe könnt ihr das selbst erklären.“).</td><td>Demo · Heft</td></tr>
+<tr><td class="t">30–55</td><td>Erarbeitung 1</td><td>Placemat „Was ist Chemie?“ (PPT Folien 3–6), gestufte Hilfen auf der Seite, Kurzpräsentation von 2–3 Gruppen.</td><td>4er-GA · Placemat-Blatt</td></tr>
+<tr><td class="t">55–60</td><td>Spiel</td><td>„Chemie oder keine Chemie?“ – Sortieren auf der Seite.</td><td>EA/PA</td></tr>
+<tr><td class="t">60–80</td><td>Erarbeitung 2</td><td>Stoffe und Körper: Text S. 12/13, Merksatz, Aufgaben S. 13 A1–3, Wahl A4. Spiel „Stoff-Detektiv“.</td><td>EA/PA · Buch · Heft</td></tr>
+<tr><td class="t">80–90</td><td>Rückblick</td><td>Blitzlicht Federmäppchen (Körper + Stoff), neue Ideen zum Zaubertrank. Ausblick DS 2.</td><td>PA · Plenum</td></tr>
+</table></div>
+<p><b>Differenzierung:</b> Hilfen 1/2 zur Placemat und zu A3/A4; Wahlaufgabe 5 Stichpunkte (PPT Folie 4, Nr. 4); schnelle SuS: Stoff-Detektiv mit eigenen Beispielen erweitern.</p></div>
+
+<!-- DS2 -->
+<h2 id="ds2">DS 2 · Sicher im Labor</h2>
+<div class="card ds" style="--c:var(--vio)"><div class="tablewrap"><table>
+<tr><th>Zeit</th><th>Phase</th><th>Inhalt / Handlung</th><th>Sozialform / Material</th></tr>
+<tr><td class="t">0–10</td><td>Einstieg</td><td>Spiel „Erlaubt oder verboten?“ – kurze Diskussion strittiger Karten (z. B. Geruchsprobe durch Zufächeln).</td><td>PA · Schülerseite</td></tr>
+<tr><td class="t">10–30</td><td>Erarbeitung 1</td><td>S. 16–17: Laborordnung (A1), Raumerkundung Sicherheitseinrichtungen (A2), A3; A4 Rollenspiel als Wahl/Zusatz. Wenn Fachraum: Not-Aus, Augendusche, Feuerlöscher, Löschdecke, Abzug zeigen.</td><td>EA/GA · Buch · Raum</td></tr>
+<tr><td class="t">30–50</td><td>Erarbeitung 2</td><td>GHS-Piktogramme: Klappkarten, Memory; Etikett Waschbenzin (S. 18), Etikett-Quiz. Buch S. 19 B.</td><td>EA/PA</td></tr>
+<tr><td class="t">50–55</td><td>KI-Check</td><td>Chatbot-Antwort zur Geschmacksprobe beurteilen → Regel „Etikett + Lehrkraft vor KI“.</td><td>PA · Plenum</td></tr>
+<tr><td class="t">55–80</td><td>Erarbeitung 3</td><td>Entsorgung/Recycling S. 14–15: Fensterseite MMA B A1–3, Türseite MMA C A1–3, danach Austausch (PPT Folie 15). Entsorgungsspiel. Kurz: Symbolleiste in Versuchsanleitungen (S. 20/21).</td><td>PA → Partnertausch</td></tr>
+<tr><td class="t">80–90</td><td>Rückblick</td><td>Drei Piktogramme aus dem Gedächtnis zeichnen; Meinung zum Strand-Plastikmüll (Bewertung).</td><td>EA · Plenum</td></tr>
+</table></div>
+<p><b>Optional:</b> Sicherheitsunterweisung dokumentieren (Unterschriftenliste nach schulischer Regelung, z. B. RiSU).</p></div>
+
+<!-- DS3 -->
+<h2 id="ds3">DS 3 · Gasbrenner-Führerschein</h2>
+<div class="card ds" style="--c:var(--blau)"><div class="tablewrap"><table>
+<tr><th>Zeit</th><th>Phase</th><th>Inhalt / Handlung</th><th>Sozialform / Material</th></tr>
+<tr><td class="t">0–10</td><td>Einstieg</td><td>Kerzenflamme vs. Gasherd: Welche ist heißer, wo ist eine Flamme am heißesten? Vermutung ins Heft (wird in V2 überprüft).</td><td>Plenum · Heft</td></tr>
+<tr><td class="t">10–25</td><td>Erarbeitung</td><td>Aufbau und Funktion (Abbildung, Lehrkraft zeigt Brenner, ggf. unangeschlossen zerlegen). Simulator und Reihenfolge-Spiel – <b>vor</b> dem ersten echten Entzünden.</td><td>Demo · EA/PA</td></tr>
+<tr><td class="t">25–30</td><td>Sicherheit</td><td>Lehrkraft macht Entzünden und Ausschalten einmal vor. Regeln: Brille, Haare, Luft zu, erst Streichholz dann Gas, Notfall Gashahn.</td><td>Demo</td></tr>
+<tr><td class="t">30–50</td><td>V1</td><td>Entzünden, drei Flammen einstellen, ausschalten, Rollentausch mit Checkliste. Skizze der drei Flammen.</td><td>2er-Team · Brenner</td></tr>
+<tr><td class="t">50–70</td><td>V2</td><td>Magnesiastäbchen waagerecht in verschiedenen Höhen der rauschenden Flamme; Tabelle; Vergleich Vermutung ↔ Beobachtung (E3).</td><td>2er-Team</td></tr>
+<tr><td class="t">70–82</td><td>V3 Bonus</td><td>Flammenfärbung mit Magnesiastäbchen (NaCl, KCl, CaCl₂). Lehrkraft-Demo: LiCl/SrCl₂/CuCl₂. Alternativ Simulator „Feuerwerks-Labor“.</td><td>2er-Team / Demo</td></tr>
+<tr><td class="t">82–90</td><td>Rückblick</td><td>„Meine Vermutung war … beobachtet habe ich … also …“ Unterscheidung Vermutung/Beobachtung sichern. Aufräumen.</td><td>Plenum</td></tr>
+</table></div>
+<p><b>Organisation:</b> Brenner vorher prüfen (Schläuche, Sicherheitsschläuche), Zentralabsperrung bekannt. Streichholzreste in feuerfestes Gefäß. Wenn die Zeit knapp ist, V3 nur als Demo oder in DS 4 zu Beginn.</p></div>
+
+<!-- DS4 -->
+<h2 id="ds4">DS 4 · Wie Forscher denken</h2>
+<div class="card ds" style="--c:var(--gruen)"><div class="tablewrap"><table>
+<tr><th>Zeit</th><th>Phase</th><th>Inhalt / Handlung</th><th>Sozialform / Material</th></tr>
+<tr><td class="t">0–15</td><td>Einstieg</td><td>Zaubermaler-Geschichte (S. 22/23), Forschungskreislauf an der Tafel. Optional Kurzversuch „Zaubermaler & Co“ (S. 23 A). Begriff Hypothese.</td><td>Plenum · Buch</td></tr>
+<tr><td class="t">15–22</td><td>Übung</td><td>Sortierspiel Beobachtung / Vermutung / Hypothese.</td><td>PA</td></tr>
+<tr><td class="t">22–55</td><td>Praktikum</td><td>Rotkohl oder Blaukraut? (S. 24 B): Hypothesen aufstellen, Versuch planen (Vergleichsglas!), Plan kurz abnehmen, durchführen. Ohne Fachraum: virtuelles Rotkohl-Labor.</td><td>2er/3er-Team</td></tr>
+<tr><td class="t">55–70</td><td>Sicherung</td><td>Protokoll nach Schema (S. 25), Protokoll-Baukasten. Protokoll im Heft.</td><td>EA · Heft</td></tr>
+<tr><td class="t">70–78</td><td>Auflösung</td><td>Zaubertrank erklären lassen (Heft), dann gemeinsam auflösen; Vorführung ggf. „rückwärts“ wiederholen (Glas 5 in Glas 1 gießen).</td><td>EA · Plenum</td></tr>
+<tr><td class="t">78–90</td><td>Check-out</td><td>Check-in-Aussagen auflösen (Konzeptwechsel sichtbar machen), Selbsteinschätzung „Ich kann …“, freiwillige Quiz-Show.</td><td>EA · Schülerseite</td></tr>
+</table></div>
+<p><b>Hausaufgabe (optional):</b> Buch S. 21 C6 – Gefahrstoffe im Haushalt suchen, Piktogramme und Signalwort notieren.</p></div>
+
+<!-- VERSUCHE -->
+<h2 id="versuche">Versuche und Material</h2>
+<div class="card warn"><b>Gefährdungsbeurteilung:</b> Für alle Versuche ist nach GefStoffV/RiSU eine Gefährdungsbeurteilung zu erstellen bzw. eine vorhandene der Schule zu nutzen (z. B. aus D-GISS/DEGINTU; Vorlage für den Brenner siehe Seilnacht unter Quellen). Die GHS-Angaben unten dienen der Orientierung; maßgeblich sind die Etiketten und Sicherheitsdatenblätter eurer Chemikalien.</div>
+
+<h3>Zaubertrank (DS 1, Lehrkraft-Demo)</h3>
+<div class="card">
+<p><b>Rotkohlsaft:</b> ca. ¼ frischen Rotkohl klein schneiden, mit ca. 500 ml heißem Wasser übergießen oder 10 Min. köcheln, abkühlen, abseihen. <i>Kein Rotkohl aus dem Glas</i> – der enthält Essig und ist schon rötlich. Hält gekühlt 2–3 Tage; alternativ portionsweise einfrieren.</p>
+<p><b>Vorbereitung:</b> 5 Bechergläser (250 ml) nebeneinander. Vorher „unsichtbar“ vorlegen, Gläser von hinten sehen fast leer aus:</p>
+<div class="glass">
+<div style="background:#d7263d">Glas 1<br>Spatelspitze Zitronensäure (GHS07) oder 1 TL Zitronensaft<br>→ rot</div>
+<div style="background:#7b3fa0">Glas 2<br>nichts / ein Schluck Wasser<br>→ violett</div>
+<div style="background:#2f6fd6">Glas 3<br>Spatelspitze Natron<br>→ blau</div>
+<div style="background:#2e9e4f">Glas 4<br>1–2 Spatelspitzen Soda (GHS07)<br>→ grün</div>
+<div style="background:#c99a00">Glas 5<br>wenige Tropfen Natronlauge, c ≈ 1 mol/l (GHS05)<br>→ gelb</div>
+</div>
+<p style="margin-top:10px"><b>Durchführung:</b> Mit Schutzbrille je ca. 100 ml Rotkohlsaft zügig in die Gläser gießen, Gläser leicht schwenken. Effektvoll: im Dunkeln vor weißem Hintergrund oder mit Tablet-Licht von hinten. Natronlauge-Glas außer Reichweite der SuS. Entsorgung: alle Lösungen zusammengießen (neutralisieren sich weitgehend), dann Ausguss.</p>
+<p><b>Didaktik:</b> Nicht erklären! Nur Beobachtungen sammeln. Typische SuS-Ideen („Farbe im Glas“, „Glas ist beschichtet“, „Zauberwasser“) als Fragen festhalten – sie werden in DS 4 zu Hypothesen.</p>
+</div>
+
+<h3>Gasbrenner (DS 3)</h3>
+<div class="grid2">
+<div class="card"><b>V1 Entzünden und Flammen</b>
+<ul><li>Gasbrenner mit Sicherheitsschlauch, feuerfeste Unterlage, Streichhölzer, Schutzbrillen</li>
+<li>Reihenfolge: Brille/Haare → Unterlage, Schlauch prüfen → Luftzufuhr zu → Streichholz an → Gashahn auf → seitlich entzünden → Gas, dann Luft regeln</li>
+<li>Ausschalten: Luft zu (leuchtende Flamme), dann Gashahn zu</li></ul></div>
+<div class="card"><b>V2 Flammenzonen mit Magnesiastäbchen</b>
+<ul><li>Magnesiastäbchen, Tiegelzange; rauschende Flamme</li>
+<li>Erwartung: im inneren Kegel zwei Glühpunkte am Rand (Mitte kühl, unverbranntes Gas-Luft-Gemisch, ca. 300 °C); hellstes Glühen knapp über der Spitze des inneren Kegels (ca. 1500 °C); außen schwächer</li>
+<li>In leuchtender Flamme: Rußbelag</li>
+<li>Abgekühlte Stäbchen sammeln, wiederverwendbar</li></ul></div>
+</div>
+<div class="card"><b>V3 Flammenfärbung (Bonus)</b>
+<div class="tablewrap"><table>
+<tr><th>Salz</th><th>Flammenfarbe</th><th>GHS (Orientierung)</th><th>Einsatz</th></tr>
+<tr><td>Natriumchlorid</td><td>gelb</td><td>–</td><td>SuS</td></tr>
+<tr><td>Kaliumchlorid</td><td>blassviolett (Kobaltglas hilft)</td><td>–</td><td>SuS</td></tr>
+<tr><td>Calciumchlorid</td><td>ziegelrot</td><td>GHS07</td><td>SuS (mit Brille)</td></tr>
+<tr><td>Lithiumchlorid</td><td>karminrot</td><td>GHS07</td><td>Lehrkraft-Demo</td></tr>
+<tr><td>Strontiumchlorid</td><td>rot</td><td>GHS05</td><td>Lehrkraft-Demo</td></tr>
+<tr><td>Kupfer(II)-chlorid</td><td>grün/blaugrün</td><td>GHS05, GHS07, GHS09</td><td>Lehrkraft-Demo</td></tr>
+</table></div>
+<p>Stäbchen vorher ausglühen, befeuchten, in Salz tauchen, an den Flammenrand halten. Natrium-Verunreinigungen überdecken andere Farben – je Salz ein eigenes Stäbchen. Feststoffreste: Mülltonne (Na, K, Ca); Kupfersalze: Schwermetallbehälter.</p></div>
+
+<h3>Rotkohl-Praktikum (DS 4)</h3>
+<div class="card"><ul>
+<li>Pro Team: 5–6 Bechergläser (50 ml), Pipetten, Spatel, ca. 30 ml Rotkohlsaft</li>
+<li>Essig, Zitronensaft, Wasser; Natron, Soda (GHS07); optional Mineralwasser, Seifenlösung, Hirschhornsalz (GHS07)</li>
+<li>Erwartete Farben: Essig/Zitronensaft rot · Mineralwasser rotviolett · Wasser violett · Natron blau · Seifenlösung blaugrün · Soda grün</li>
+<li>Entsorgung: Ausguss (Waschbeckensymbol)</li></ul></div>
+
+<h3>Material-Checkliste</h3>
+<div class="card"><ul>
+<li>Tablets mit der Schülerseite (offline nutzbar, keine externen Inhalte)</li>
+<li>Placemat-Blätter (DIN A3) für DS 1</li>
+<li>Buch <i>Chemie heute 1</i> bzw. BiBox, deine PPT „Chemie – eine Naturwissenschaft“</li>
+<li>Schutzbrillen für alle, Gasbrenner, Magnesiastäbchen, Tiegelzangen, Salze, Rotkohlsaft, Bechergläser</li></ul></div>
+
+<!-- FEHLVORSTELLUNGEN -->
+<h2 id="fehl">Typische Schülervorstellungen (Konzeptwechsel)</h2>
+<div class="tablewrap"><table>
+<tr><th>Vorstellung</th><th>Fachlich angemessen</th><th>Aufgegriffen in</th></tr>
+<tr><td>„Chemikalien sind immer giftig.“ / „Chemie = gefährlich“</td><td>Alle Materialien sind Stoffe; Gefährlichkeit ist eine Eigenschaft einzelner Stoffe und wird gekennzeichnet.</td><td>Check-in, Placemat, GHS</td></tr>
+<tr><td>„Natürliche Stoffe sind keine Chemie.“</td><td>Auch Naturstoffe (Rotkohlfarbstoff) sind Stoffe und Gegenstand der Chemie.</td><td>Check-in, Rotkohl</td></tr>
+<tr><td>Stoff = Gegenstand (Alltagssprache: „der Stoff“ = Textil)</td><td>Körper (Form, Masse) vs. Stoff (Material, Stoffeigenschaften)</td><td>DS 1 Stoffe/Körper</td></tr>
+<tr><td>„Gase sind keine Stoffe, weil man sie nicht anfassen kann.“</td><td>Gase sind Stoffe.</td><td>S. 13 A3</td></tr>
+<tr><td>„Die gelbe Flamme ist am heißesten.“ / „Die Spitze ist am heißesten.“</td><td>Rauschende Flamme am heißesten, knapp über dem inneren Kegel.</td><td>DS 3 Einstieg, V2, Simulator</td></tr>
+<tr><td>Vermutung = Beobachtung; Hypothese = Raten</td><td>Beobachtung ist Wahrnehmung, Hypothese ist begründet und überprüfbar.</td><td>DS 3 Rückblick, DS 4</td></tr>
+</table></div>
+
+<!-- LÖSUNGEN -->
+<h2 id="loes">Lösungen und Erwartungen</h2>
+<details><summary>DS 1 · Placemat „Was ist Chemie?“ und Buch S. 13</summary><div>
+<p><b>Chemie</b> ist die Naturwissenschaft von den Stoffen: ihren Eigenschaften und Veränderungen; dabei können neue Stoffe entstehen. Historisch: Alchemie (Stein der Weisen) → ab dem 18. Jh. systematisch geplante Experimente, veröffentlichte und überprüfbare Ergebnisse.</p>
+<p><b>A1:</b> Körper = Gegenstand mit Form und Masse; Stoff = Material, aus dem ein Körper besteht. <b>A2:</b> Eiswürfel – Wasser; Barren – Gold; Tropfen – Wasser; Nagel – Eisen; Luftballon – Gummi; Ring – Gold. <b>A3:</b> Gilt nicht für Gase (Luft im Ballon). <b>A4:</b> Geruch, Farbe, Brennbarkeit, Geschmack sind Stoffeigenschaften; Volumen und Masse beschreiben den Körper. Geschmack im Labor nie prüfen!</p>
+<p><b>Spiel „Chemie oder nicht“:</b> Backen, Rosten, Shampoo, Feuerwerk, Akku → Stoffe. Gedicht, Uhrzeit, Fußballregeln → anderes Thema.</p></div></details>
+<details><summary>DS 2 · Laborordnung, GHS, Etikett, Entsorgung</summary><div>
+<p><b>Laborordnung</b> siehe Lösungskasten der Schülerseite (10 Regeln). <b>Maßnahmen zum Gesundheitsschutz:</b> Schutzbrille (Augen), Haare zusammenbinden (Brandgefahr), Abzug (Dämpfe), Handschuhe (bei Kontaktgefahr).</p>
+<p><b>Buch S. 19 B (Zeichnungen → Piktogramme):</b> Lösung je nach Buchabbildung; Prinzip: Gift (GHS06), entzündbar (GHS02), explosiv (GHS01), ätzend (GHS05), umweltgefährdend (GHS09), gesundheitsschädlich (GHS07), gesundheitsgefährdend (GHS08), brandfördernd (GHS03), Gas unter Druck (GHS04).</p>
+<p><b>S. 14 B:</b> 1. Getrennte Sammlung ermöglicht Recycling, schont Rohstoffe und Umwelt, spart Kosten. 2. Gemischter Abfallhaufen: nicht verwertbar, Gefahrstoffe gelangen in die Umwelt. 3. Sortieren nach Metall, Papier, Glas, Kunststoff, Bio-, Gartenabfall, Restmüll.</p>
+<p><b>S. 15 C:</b> 1. Kunststoffe sind langlebig, belasten als Abfall die Umwelt, Rohstoff Erdöl wird geschont. 2. Tabelle mit 1 PET (Getränkeflaschen), 2 PE-HD (Flaschen, Kanister), 3 PVC (Rohre, Fußbodenbeläge), 4 PE-LD (Folien, Tüten), 5 PP (Joghurtbecher), 6 PS (Verpackungen, Styropor), 7 O andere. 3. Strandmüll vor allem Kunststoff: leicht, schwimmt, wird kaum abgebaut.</p>
+<p><b>Etikett-Quiz:</b> „Gefahr“ = sehr gefährlich · H225 entzündbar · Kanister/Sondermüll (H411, GHS09) · P = Schutzmaßnahme · GHS08 langfristige Schäden.</p>
+<p><b>KI-Check:</b> Antwort falsch; Grundsatz „nie Geschmacksprobe“; KI kennt die konkrete Situation nicht, kann irren → Etikett, Lehrkraft, verlässliche Quellen.</p></div></details>
+<details><summary>DS 3 · Gasbrenner</summary><div>
+<p><b>Flammen:</b> leuchtend (Luftzufuhr zu): gelb, ruhig, rußt, ca. 1000 °C. Nichtleuchtend (wenig Luft): blau, leise. Rauschend (viel Luft): blau mit hellblauem inneren Kegel, laut, heißeste Flamme (bis ca. 1500 °C knapp über dem inneren Kegel). Temperaturangaben variieren je nach Quelle und Gas, daher „ca.“.</p>
+<p><b>V2:</b> siehe Versuche. <b>V3:</b> siehe Tabelle.</p>
+<p><b>Merksatz:</b> Erst Streichholz, dann Gas – sonst strömt unverbranntes Gas aus. Ausschalten: erst Luft, dann Gas.</p></div></details>
+<details><summary>DS 4 · Hypothesen, Rotkohl, Protokoll, Zaubertrank</summary><div>
+<p><b>Sortierspiel:</b> Beobachtung: Farbe wird rot, Stäbchen glüht, es zischt · Vermutung: Zaubertrick, „etwas drin“ · Hypothese: Zitronensaft färbt rot, weil sauer wie Essig; Tintenkiller enthält denselben Stoff, weil gleiche Wirkung.</p>
+<p><b>Rotkohl S. 24 B:</b> Saure Lebensmittel (Essig, Zitronensaft, Wein) → rot; alkalische (Natron, Soda, Hirschhornsalz) → blau bis grün/gelb. Hypothesen-Beispiel: „Essig färbt Rotkohlsaft rot, weil Äpfel (sauer) den Rotkohl beim Kochen rötlich machen.“ Wichtig: Vergleichsglas mit reinem Rotkohlsaft, gleiche Mengen.</p>
+<p><b>Protokoll-Schema:</b> Aufgabe/Frage – Hypothese – Materialien – Durchführung (ggf. Skizze) – Beobachtung – Auswertung. In die Beobachtung gehören keine Erklärungen.</p>
+<p><b>Zaubertrank:</b> Rotkohlsaft als natürlicher Farbstoff, der saure und alkalische Lösungen durch Farben anzeigt; in den Gläsern lagen kleine Mengen Zitronensäure, nichts, Natron, Soda, Natronlauge. Fachbegriff „Indikator“ optional erwähnen; pH-Wert erst in Jg. 10.</p>
+<p><b>Check-in-Aussagen:</b> 1 stimmt nicht · 2 stimmt nicht · 3 stimmt · 4 stimmt nicht · 5 stimmt nicht.</p></div></details>
+
+<!-- ALTERNATIVEN -->
+<h2 id="alt">Wenn kein Fachraum verfügbar ist</h2>
+<div class="tablewrap"><table>
+<tr><th>DS</th><th>Alternative</th></tr>
+<tr><td>1</td><td>Zaubertrank funktioniert in jedem Raum (Gläser, Rotkohlsaft, Schutzbrille für die Lehrkraft); Natronlauge-Glas dann durch zweites Soda-Glas ersetzen (grün statt gelb) oder weglassen.</td></tr>
+<tr><td>2</td><td>Sicherheitseinrichtungen über Buchabbildung S. 16 (Ausstattung Chemiesaal) statt Raumerkundung; Rest komplett auf der Seite.</td></tr>
+<tr><td>3</td><td>Gasbrenner-Simulator (Entzünden, Flammenarten, Magnesiastäbchen-Test), Reihenfolge-Spiel, Feuerwerks-Labor; Brenner unangeschlossen mitbringen zum Zerlegen. Echtes Entzünden in der nächsten Fachraumstunde nachholen – Führerschein erst dann „bestanden“.</td></tr>
+<tr><td>4</td><td>Virtuelles Rotkohl-Labor; das Rotkohl-Praktikum geht mit Lebensmitteln auch im Klassenraum (Schutzbrille, Soda nur in kleinen Mengen) – oder als Hausexperiment in der Küche.</td></tr>
+</table></div>
+
+<h2>Quellen</h2>
+<div class="card"><ul>
+<li><i>Chemie heute 1</i>, Westermann, S. 10–25 (Text, Material A–C, Praktika, Methode Protokoll)</li>
+<li>Eigene PPT „Chemie – eine Naturwissenschaft“ (Orga, Placemat, Entsorgung, Gasbrenner, Rotkohl)</li>
+<li>Schulinterner Lehrplan Chemie, UV 7.1 „Stoffe im Alltag“</li>
+<li><a href="https://www.seilnacht.com/versuche/ch_bren.pdf" target="_blank" rel="noopener">Seilnacht: Gasbrenner bedienen</a> – Versuchsanleitung mit Sicherheitsbetrachtung (auch als <a href="https://www.seilnacht.com/versuche/ch_bren.docx" target="_blank" rel="noopener">Word-Datei</a> zum Anpassen der Gefährdungsbeurteilung)</li>
+<li><a href="https://www.uni-koeln.de/math-nat-fak/didaktiken/chemie/sets/images/ab_teclu_aufbau.pdf" target="_blank" rel="noopener">Universität zu Köln, Chemiedidaktik: Arbeitsblatt Aufbau des Teclubrenners</a> – Brenner zerlegen und Teile benennen</li>
+<li><a href="https://lehrerfortbildung-bw.de/u_matnatech/bnt/gym/bp2016/fb1/4_energie/3_verbrennung/2_gas/4310_lernjob_gasbrenner_hinweise.pdf" target="_blank" rel="noopener">Lehrerfortbildung BW: Lernjob Gasbrenner – Hinweise</a> (Teclu-, Bunsen-, Kartuschenbrenner, Sicherheit)</li>
+<li>Unterweisungshilfe Gasbrenner (Gefahrstoffe Schule BW) – Link funktioniert nicht zuverlässig; bei Bedarf nach „Unterweisungshilfe Gasbrenner Kultus BW“ suchen</li>
+<li><a href="https://www.baua.de/EN/Topics/Chemicals-biological-agents/Hazardous-substances/Classification-and-labelling/Labelling-elements/Hazard-pictograms-and-signal-words" target="_blank" rel="noopener">BAuA: Gefahrenpiktogramme und Signalwörter</a></li>
+<li><a href="https://www.suva.ch/de-ch/download/factsheets/ghs-gefahrenpiktogramme---uebersicht-und-bedeutung/ghs-gefahrenpiktogramme---uebersicht-und-bedeutung--88353.d" target="_blank" rel="noopener">Suva-Factsheet: GHS-Gefahrenpiktogramme</a></li>
+</ul>
+<p style="font-size:14px;color:var(--muted)">Alle Grafiken der Schülerseite sind eigene SVG-Zeichnungen (GHS-Piktogramme vereinfacht). Keine externen Einbettungen, keine Cookies.</p></div>
+</main>
+<footer class="wrap"><a href="https://patrickha123.github.io/chemie-unterricht/impressum.html">Impressum</a> · <a href="https://patrickha123.github.io/chemie-unterricht/datenschutz.html">Datenschutz</a> · Lehrerversion · Herr Hafner, KAS Köln</footer>
+</body>
+</html>
